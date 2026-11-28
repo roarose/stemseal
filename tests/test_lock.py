@@ -54,7 +54,8 @@ class ShippedLocks(unittest.TestCase):
         for d in dirs:
             with self.subTest(cell=os.path.relpath(d, SHIPPED)):
                 with open(os.path.join(d, "lock.json"), encoding="utf-8") as f: lock = json.load(f)
-                self.assertEqual((lock["format"], lock["kind"], lock["policy"]), (2, "cell", policy.POLICY_VERSION))
+                self.assertEqual((lock["format"], lock["kind"]), (2, "cell"))
+                self.assertIn(lock["policy"], range(2, policy.POLICY_VERSION + 1))   # the version it was sealed under; it still passes this one
                 self.assertEqual(set(lock["files"]), set(seal.SEALED))
                 for f, h in lock["files"].items(): self.assertEqual(seal.sha(seal.read_bytes(d, f)), h)
                 self.assertIsNone(seal.problem_all(lock, d, os.path.basename(os.path.dirname(d)), os.path.basename(d)))
@@ -444,11 +445,15 @@ class Relock(Place):
         self.assertEqual({p: open(p, "rb").read() for p in glob.glob(os.path.join(self.cells, "*", "*", "lock.json"))}, before)
 
     def test_relock_keeps_a_format_2_lock_whose_files_match(self):
+        """An older policy number stays (the cell was sealed under it and passes this policy); a number this version does not
+        know is replaced by this version's."""
         d = os.path.join(self.cells, "vat_supply_price/1.0"); lock = json.loads(seal.read_bytes(d, "lock.json"))
-        lock["policy"] = lock["policy"] - 1 if lock["policy"] > 0 else lock["policy"] + 1          # only the policy number differs
-        with open(os.path.join(d, "lock.json"), "wb") as f: f.write(seal.dumps(lock))
-        r = reseal.relock(base=self.cells)
-        self.assertEqual((r["ok"], r["changed"]), (True, [os.path.join("vat_supply_price", "1.0")]))
+        for number, changed in ((1, []), (policy.POLICY_VERSION, []), (policy.POLICY_VERSION + 1, [os.path.join("vat_supply_price", "1.0")])):
+            with self.subTest(policy=number):
+                with open(os.path.join(d, "lock.json"), "wb") as f: f.write(seal.dumps(dict(lock, policy=number)))
+                r = reseal.relock(base=self.cells)
+                self.assertEqual((r["ok"], r["changed"]), (True, changed))
+                self.assertEqual(json.loads(seal.read_bytes(d, "lock.json"))["policy"], number if not changed else policy.POLICY_VERSION)
 
     def test_relock_refuses_a_lock_that_is_neither_format(self):
         d = os.path.join(self.cells, "vat_supply_price/1.0"); lock = json.loads(seal.read_bytes(d, "lock.json"))
@@ -464,7 +469,7 @@ class Relock(Place):
         with open(os.path.join(d, "lock.json"), "wb") as f: f.write(b(old))
         r = reseal.relock(base=self.cells)
         self.assertEqual((r["ok"], r["changed"]), (True, [os.path.join("vat_supply_price", "1.0")]))
-        self.assertEqual(seal.read_bytes(d, "lock.json"), seal.dumps(lock))
+        self.assertEqual(seal.read_bytes(d, "lock.json"), seal.dumps(dict(lock, policy=policy.POLICY_VERSION)))
 
 class Register(Place):
     def test_register_writes_format_2(self):

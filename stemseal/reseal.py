@@ -118,7 +118,10 @@ def relock(dry_run=False, base=None):
                 differ = sorted(f for f in lock["files"] if f not in ok["raw"] or seal.sha(ok["raw"][f]) != lock["files"][f])
                 if differ or set(lock["files"]) != set(seal.SEALED):
                     failed.append({"cell": name, "version": v, "why": "files differ from its format 2 lock: %s (a changed cell is a new version)" % ", ".join(differ or ["file list"])}); continue
-            new = seal.build(name, v, ok["raw"], policy.POLICY_VERSION, ok["rep"]["total"], ok["rep"]["passed"], lock.get("locked_at"), lock.get("locked_by"))
+            # a format 2 lock keeps the policy number it was sealed under while the cell still passes this policy (checked above);
+            # only a format 1 lock, or a number this version does not know, gets this version's number
+            pol = lock["policy"] if p is None and 1 <= lock["policy"] <= policy.POLICY_VERSION else policy.POLICY_VERSION
+            new = seal.build(name, v, ok["raw"], pol, ok["rep"]["total"], ok["rep"]["passed"], lock.get("locked_at"), lock.get("locked_by"))
             if seal.dumps(new) != seal.read_bytes(d, "lock.json"): plan.append((d, new))
     if failed or dry_run:
         return {"ok": not failed, "changed": [os.path.relpath(d, base) for d, _ in plan], "failed": failed, "written": False}
