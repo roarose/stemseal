@@ -89,3 +89,8 @@ Limits:
 stemseal 0.2.3 and older read `stemseal/cells/index.json` (format 1) from the main branch. That file stays as it is,
 with no new cells, for 30 days after 0.2.4 is out, and is then emptied to `{"format": 1, "cells": {}}`. New versions
 read only `release.json` at a `cells-N` tag and never fall back to `index.json`.
+
+0.2.3 has no `policy.py` and checks a cell only against a short list of names, so `index.json` is the only thing that keeps
+it away from newer cells. `stemseal index` therefore never adds to it: it keeps only the cells and versions the file
+already lists, refuses (and writes nothing) if one of them no longer matches its entry or was sealed under a policy after 2,
+and reports every shipped cell it left out as `not_added` (tests/test_index_freeze.py).
