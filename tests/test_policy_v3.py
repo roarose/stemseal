@@ -10,7 +10,7 @@ os.environ.setdefault("STEMSEAL_HOME", tempfile.mkdtemp(prefix="stemseal_test_")
 from stemseal import hub, limits, policy, seal
 
 RUNNER = os.path.join(ROOT, "stemseal", "_runner.py")
-OLD = os.path.join(ROOT, "tests", "data", "policy2")       # _runner.py and policy.py as released with policy version 2, byte for byte
+OLD = os.path.join(ROOT, "tests", "data", "policy2")       # _runner.py and policy.py of policy version 2 (main at 692b10e), byte for byte
 POLICY_V2 = os.path.join(OLD, "policy.py")
 
 def read(path):
@@ -245,7 +245,9 @@ class AtRunTime(unittest.TestCase):
 
 class OlderInstalls(unittest.TestCase):
     """An install that knows only policy 2 checks every cell with its own policy before it runs it (_runner.py) and before it
-    installs it (update.py, purity_check). Here the runner is given the released version 2 policy file."""
+    installs it (update.py, purity_check). Here the runner is given the version 2 runner and policy from main at 692b10e.
+    No package shipped with them: 0.2.3 has no policy.py and is kept from newer cells by the frozen index.json
+    (tests/test_index_freeze.py)."""
     def test_version_2_refuses_a_version_3_cell(self):
         code, rep = run_with(old_runner(), SAMPLE, [{"op": "add", "a": 1, "b": 2}])
         self.assertEqual(code, 3); self.assertEqual(rep["blocked"], "policy")
@@ -270,8 +272,8 @@ class OlderInstalls(unittest.TestCase):
                 lock = json.loads(read(os.path.join(os.path.dirname(f), "lock.json")))
                 self.assertEqual(lock["policy"], 2)
 
-    def test_the_kept_version_2_files_are_the_released_ones(self):
-        """tests/data/policy2 must stay byte for byte the runner and policy of the last version 2 release (commit 692b10e)."""
+    def test_the_kept_version_2_files_are_the_ones_on_main(self):
+        """tests/data/policy2 must stay byte for byte the version 2 runner and policy of main at commit 692b10e."""
         import hashlib
         for f, want in V2_SHA256.items():
             with open(os.path.join(OLD, f), "rb") as fh: self.assertEqual(hashlib.sha256(fh.read()).hexdigest(), want, f)

@@ -446,20 +446,45 @@ def warnings(r):
     return out
 
 # ---------------------------------------------------------------- maintainers
+INDEX_MAX_POLICY = 2    # stemseal 0.2.3 and older have no policy.py: they check a cell with a short list of names only
+
 def build_index(base=None):
-    """The format 1 index.json that stemseal 0.2.3 and older read from main (kept as it is during the move to releases)."""
-    base = base or hub.CELLS; out = {}
-    for name in hub.cell_names(base):
-        d = os.path.join(base, name)
-        for v in hub.version_names(d):
-            L = json.load(open(os.path.join(d, v, "lock.json"), encoding="utf-8"))
-            c = json.load(open(os.path.join(d, v, "contract.json"), encoding="utf-8"))
-            out.setdefault(name, {})[v] = {"sha256": L["sha256"], "gt": L["gt_total"], "locked_at": L["locked_at"],
+    """Rewrite the format 1 index.json that stemseal 0.2.3 and older read from main, without letting anything new into it.
+
+    0.2.3 installs whatever index.json lists, checked only by its own short list of names, so the list is frozen
+    (RELEASING.md, "Moving from 0.2.3"): an entry is kept only if index.json already has that cell and version, its lock is
+    in order, its cell.py is the one the entry names, and it was sealed under policy 2 or earlier. A cell or version that
+    index.json does not list is never added; one that fails a check stops the rewrite before anything is written.
+    Returns {"index": the index written, "not_added": ["name version", ...]}."""
+    base = base or hub.CELLS; path = os.path.join(base, "index.json")
+    try:
+        with open(path, encoding="utf-8") as f: current = json.load(f)
+    except FileNotFoundError: current = {"format": 1, "cells": {}}
+    if not (isinstance(current, dict) and current.get("format") == 1 and isinstance(current.get("cells"), dict)):
+        raise ValueError("index.json is not a format 1 index")
+    out = {}
+    for name, versions in sorted(current["cells"].items()):
+        for v, entry in sorted(versions.items(), key=lambda kv: hub._vkey(kv[0])):
+            vd = os.path.join(base, name, v)
+            raw = seal.read_bytes(vd, "lock.json")
+            if raw is None: raise ValueError("%s %s: listed in index.json but not shipped" % (name, v))
+            lock = json.loads(raw.decode("utf-8"))
+            p = seal.problem_all(lock, vd, name, v)
+            if p: raise ValueError("%s %s: %s" % (name, v, p))
+            if lock["policy"] > INDEX_MAX_POLICY:
+                raise ValueError("%s %s: sealed under policy %d; index.json holds only cells sealed under policy %d or earlier"
+                                 % (name, v, lock["policy"], INDEX_MAX_POLICY))
+            if lock["sha256"] != entry.get("sha256"):
+                raise ValueError("%s %s: cell.py is not the one index.json lists (a changed cell is a new version)" % (name, v))
+            c = json.loads(seal.read_bytes(vd, "contract.json").decode("utf-8"))
+            out.setdefault(name, {})[v] = {"sha256": lock["sha256"], "gt": lock["gt_total"], "locked_at": lock["locked_at"],
                                            "description": c.get("description", ""), "description_en": c.get("description_en", ""),
                                            "answers": c.get("answers", [])}
+    not_added = ["%s %s" % (name, v) for name in hub.cell_names(base) for v in hub.version_names(os.path.join(base, name))
+                 if v not in out.get(name, {})]
     idx = {"format": 1, "cells": out}
-    json.dump(idx, open(os.path.join(base, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return idx
+    with open(path, "w", encoding="utf-8") as f: json.dump(idx, f, ensure_ascii=False, indent=1)
+    return {"index": idx, "not_added": not_added}
 
 def build_release(n, min_client=None, revoke=(), base=None, revoke_keys=()):
     """Write release.json (format 2) for release n from the shipped cells, and add its sha256 to trusted_releases.json.

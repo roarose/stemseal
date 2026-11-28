@@ -118,7 +118,8 @@ def main(argv=None):
             except EOFError: return False
         r = _r.reseal(names or None, dry_run=dry, confirm=confirm); _p(r)
         return 1 if r["failed"] or (r["plan"] and not dry and not r["confirmed"]) else 0
-    elif cmd == "index": _p({k: list(v) for k, v in upd.build_index()["cells"].items()})
+    elif cmd == "index":
+        r = upd.build_index(); _p({"kept": {k: list(v) for k, v in r["index"]["cells"].items()}, "not_added": r["not_added"]})
     elif cmd == "release":        # maintainers: stemseal release <N> [--min-client X.Y.Z] [--revoke cell@version:reason ...] [--revoke-key HEX ...]
         try: n = int(rest[0])
         except (IndexError, ValueError): print("stemseal release <N>: N is the cell release number"); return 2
