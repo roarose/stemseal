@@ -93,4 +93,7 @@ read only `release.json` at a `cells-N` tag and never fall back to `index.json`.
 0.2.3 has no `policy.py` and checks a cell only against a short list of names, so `index.json` is the only thing that keeps
 it away from newer cells. `stemseal index` therefore never adds to it: it keeps only the cells and versions the file
 already lists, refuses (and writes nothing) if one of them no longer matches its entry or was sealed under a policy after 2,
-and reports every shipped cell it left out as `not_added` (tests/test_index_freeze.py).
+and reports every shipped cell it left out as `not_added` (tests/test_index_freeze.py). CI also checks the committed file itself:
+every entry must be in `tests/data/index_frozen.json` with the same sha256, and every listed cell must pass the policy 2
+checker. To take a listed cell out (before removing its folder), delete its entry from `index.json` by hand; never add
+to `index.json` or to `tests/data/index_frozen.json`.

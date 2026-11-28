@@ -90,5 +90,39 @@ class IndexFreeze(unittest.TestCase):
         self.before = read(self.index)
         self.assertRefused("format 1")
 
+def policy_2_checker():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("policy_v2", os.path.join(ROOT, "tests", "data", "policy2", "policy.py"))
+    v2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v2)
+    assert v2.POLICY_VERSION == 2
+    return v2
+
+class ShippedIndex(unittest.TestCase):
+    """The committed index.json itself, however it was edited. A hand-edited entry fails here: these tests look at the code
+    and at a fixed list, not at the lock's policy number (a field anyone can write)."""
+    def entries(self):
+        return [(n, v, e["sha256"]) for n, vs in json.loads(read(os.path.join(SHIPPED, "index.json")))["cells"].items() for v, e in vs.items()]
+
+    def test_only_entries_from_the_frozen_list(self):
+        """tests/data/index_frozen.json holds every (cell, version, sha256) index.json may list. Removing entries from index.json
+        (or emptying it) passes; adding one, or changing its sha256, fails. Never add to the frozen list."""
+        frozen = {tuple(r) for r in json.loads(read(os.path.join(ROOT, "tests", "data", "index_frozen.json")))["entries"]}
+        self.assertEqual(len(frozen), 43)
+        for e in self.entries():
+            with self.subTest(entry=" ".join(e)): self.assertIn(e, frozen)
+
+    def test_every_listed_cell_passes_the_policy_2_checker(self):
+        """0.2.3 checks less than policy 2 does, so the code of every listed cell must pass the policy 2 checker."""
+        v2 = policy_2_checker()
+        for n, v, h in self.entries():
+            with self.subTest(cell="%s %s" % (n, v)):
+                src = read(os.path.join(SHIPPED, n, v, "cell.py"))
+                self.assertEqual(seal.sha(src), h)
+                self.assertEqual([v2.describe(p) for p in v2.check(src.decode("utf-8"))], [])
+
+    def test_the_policy_2_checker_refuses_a_policy_3_cell(self):
+        """So the test above catches a policy 3 cell put into index.json by hand, whatever its lock says."""
+        self.assertTrue(policy_2_checker().check(V3_SRC))
+
 if __name__ == "__main__":
     unittest.main()

@@ -260,7 +260,9 @@ class OlderInstalls(unittest.TestCase):
         self.assertEqual(rep["results"], [{"ok": True, "out": {"v": 2}}])
 
     def test_every_shipped_cell_passes_both_versions(self):
-        """Cells sealed under policy 2 need no new seal: both policy files allow every shipped cell."""
+        """Cells sealed under policy 2 need no new seal: both policy files allow every shipped cell.
+        When the first policy 3 cell is shipped, narrow the policy 2 half of this test to the cells index.json lists; do not
+        delete it. (tests/test_index_freeze.py checks those cells against the policy 2 checker as well.)"""
         import glob, importlib.util
         spec = importlib.util.spec_from_file_location("policy_v2", POLICY_V2); v2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v2)
         files = sorted(glob.glob(os.path.join(ROOT, "stemseal", "cells", "*", "*", "cell.py")))
