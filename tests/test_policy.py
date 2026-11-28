@@ -186,7 +186,7 @@ class Versions(unittest.TestCase):
     SAMPLES = ["", 1, 1.5, [], {}, set(), (), frozenset(), complex(1)]
     def samples(self):
         import re, decimal, fractions, collections
-        return self.SAMPLES + [decimal.Decimal(1), fractions.Fraction(1, 2), re.compile("a"), re.match("a", "a"),
+        return self.SAMPLES + [decimal.Decimal(1), decimal.Context(), decimal.Decimal(1).as_tuple(), fractions.Fraction(1, 2), re.compile("a"), re.match("a", "a"),
                                collections.Counter(), collections.OrderedDict(), collections.defaultdict(int)]
 
     def test_module_names_exist(self):

@@ -110,7 +110,12 @@ EXAMPLES = {
              "ROUND_CEILING": "decimal.Decimal('1.25').quantize(decimal.Decimal('0.1'), rounding=decimal.ROUND_CEILING)",
              "ROUND_HALF_EVEN": "decimal.Decimal('1.25').quantize(decimal.Decimal('0.1'), rounding=decimal.ROUND_HALF_EVEN)",
              "ROUND_HALF_DOWN": "decimal.Decimal('1.25').quantize(decimal.Decimal('0.1'), rounding=decimal.ROUND_HALF_DOWN)",
-             "InvalidOperation": "_try(lambda: decimal.Decimal('x'))"},
+             "InvalidOperation": "_try(lambda: decimal.Decimal('x'))",
+             "Context": "decimal.Context(prec=5).divide(decimal.Decimal(1), decimal.Decimal(3))",
+             "Inexact": "_try(lambda: decimal.Context(prec=5, traps=[decimal.Inexact]).divide(decimal.Decimal(1), decimal.Decimal(3)))",
+             "Overflow": "_try(lambda: decimal.Context(Emax=3, traps=[decimal.Overflow]).multiply(decimal.Decimal(100), decimal.Decimal(100)))",
+             "DivisionByZero": "_try(lambda: decimal.Context(traps=[decimal.DivisionByZero]).divide(decimal.Decimal(1), decimal.Decimal(0)))",
+             "DecimalException": "_try(lambda: _raise(decimal.DecimalException('x')))"},
  "fractions": {"Fraction": "fractions.Fraction(1, 3) + fractions.Fraction('1.5')"},
  "re": {"compile": "re.compile('a', re.I)", "escape": "re.escape('a.b')", "findall": "re.findall('a', 'aa')", "finditer": "list(re.finditer('a', 'aa'))",
         "fullmatch": "re.fullmatch('a', 'a')", "match": "re.match('a', 'a')", "search": "re.search('a', 'ba')", "split": "re.split(',', 'a,b')",
@@ -155,18 +160,23 @@ ATTRIBUTE_EXAMPLES = {
  "to_integral": "decimal.Decimal('1.5').to_integral()", "is_nan": "decimal.Decimal(1).is_nan()", "is_zero": "decimal.Decimal(0).is_zero()",
  "is_signed": "decimal.Decimal(-1).is_signed()", "sqrt": "decimal.Decimal(2).sqrt()", "ln": "decimal.Decimal(2).ln()", "log10": "decimal.Decimal(2).log10()",
  "exp": "decimal.Decimal(2).exp()", "adjusted": "decimal.Decimal(100).adjusted()", "search": "re.compile('a').search('ba')",
+ "multiply": "decimal.Context().multiply(decimal.Decimal(2), decimal.Decimal(3))", "subtract": "decimal.Context().subtract(decimal.Decimal(2), decimal.Decimal(3))",
+ "divide": "decimal.Context().divide(decimal.Decimal(2), decimal.Decimal(3))", "scaleb": "decimal.Decimal(1).scaleb(-2)",
+ "as_tuple": "decimal.Decimal('1.50').as_tuple()", "digits": "decimal.Decimal('1.50').as_tuple().digits",
 }
+CALL_ONLY_EXAMPLES = {"repr": "repr(0.1)", "format": "format(decimal.Decimal('1E+3'), 'f')"}
 
 class AllowedNamesUnderTheHook(unittest.TestCase):
     def test_every_allowed_name_has_an_example(self):
         for m, names in policy.MODULES.items(): self.assertEqual(set(names), set(EXAMPLES[m]), m)
         self.assertEqual(set(policy.BUILTINS), set(BUILTIN_EXAMPLES))
+        self.assertEqual(set(policy.CALL_ONLY), set(CALL_ONLY_EXAMPLES))
         self.assertEqual(set(policy.ATTRIBUTES), set(ATTRIBUTE_EXAMPLES))
 
     def test_every_allowed_name_works_with_the_hook_on(self):
         """Each example runs in a runner with the hook on; nothing may raise or trigger an event (no late imports, no file access).
         This is where a name that needs a module loaded up front (policy.HIDDEN_DEPS) shows up."""
-        exprs = [e for m in EXAMPLES.values() for e in m.values()] + list(BUILTIN_EXAMPLES.values()) + list(ATTRIBUTE_EXAMPLES.values())
+        exprs = [e for m in EXAMPLES.values() for e in m.values()] + list(BUILTIN_EXAMPLES.values()) + list(ATTRIBUTE_EXAMPLES.values()) + list(CALL_ONLY_EXAMPLES.values())
         src = ("import " + ", ".join(policy.MODULES) + "\n"
                "def _raise(e):\n    raise e\n"
                "def _try(f):\n    try:\n        f()\n    except Exception as e:\n        return str(e)\n"

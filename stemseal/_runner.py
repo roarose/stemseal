@@ -49,7 +49,7 @@ def prepare(policy, src, enforce_policy=True):
         for f in fromlist or ():
             if f not in allowed_from[name]: raise ImportError("%s.%s is not available to cells" % (name, f))
         return mods[name]
-    safe = {k: getattr(_b, k) for k in policy.BUILTINS if hasattr(_b, k)}
+    safe = {k: getattr(_b, k) for k in policy.RUNTIME_BUILTINS if hasattr(_b, k)}
     safe["__build_class__"] = _b.__build_class__
     safe["__import__"] = safe_import
     code = compile(src, "cell.py", "exec")
