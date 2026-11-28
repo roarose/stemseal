@@ -2,3 +2,4 @@
 # (core.autocrlf=true), or every cell fails its lock check.
 stemseal/cells/** -text
 tools/signer/*.bat -text
+tests/data/policy2/** -text

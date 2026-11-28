@@ -228,7 +228,7 @@ class AtRunTime(unittest.TestCase):
         """prec and Emax as large as decimal allows, and wide format specs: the memory limit ends the work and the call fails."""
         for body in (
             "c = decimal.Context(prec=999999999999999999)\nreturn {'v': str(c.divide(decimal.Decimal(1), decimal.Decimal(3)))}",
-            "c = decimal.Context(prec=100000000, Emax=999999999999999999, Emin=-999999999999999999)\nreturn {'v': len(str(c.divide(decimal.Decimal(1), decimal.Decimal(7))))}",
+            "c = decimal.Context(prec=999999999, Emax=999999999999999999, Emin=-999999999999999999)\nreturn {'v': len(str(c.divide(decimal.Decimal(1), decimal.Decimal(7))))}",
             "c = decimal.Context(prec=999999999)\nreturn {'v': str(c.sqrt(decimal.Decimal(2)))[:5]}",
             "c = decimal.Context(prec=999999999, Emin=-999999999999999999)\nreturn {'v': len(format(decimal.Decimal(1).quantize(decimal.Decimal(1).scaleb(-999999990, c), context=c), 'f'))}",
             "return {'v': len(format(1, '99999999999999999d'))}",
