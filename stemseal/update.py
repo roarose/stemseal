@@ -483,7 +483,7 @@ def build_index(base=None):
     not_added = ["%s %s" % (name, v) for name in hub.cell_names(base) for v in hub.version_names(os.path.join(base, name))
                  if v not in out.get(name, {})]
     idx = {"format": 1, "cells": out}
-    with open(path, "w", encoding="utf-8") as f: json.dump(idx, f, ensure_ascii=False, indent=1)
+    with open(path, "w", encoding="utf-8", newline="\n") as f: json.dump(idx, f, ensure_ascii=False, indent=1)   # LF everywhere, as committed
     return {"index": idx, "not_added": not_added}
 
 def build_release(n, min_client=None, revoke=(), base=None, revoke_keys=()):
