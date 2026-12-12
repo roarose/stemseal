@@ -26,6 +26,10 @@ What users get with `stemseal update`. N starts at 1 and goes up by one.
 A release that is not signed with a key in `stemseal/release_keys.json` is not taken by anyone. That file holds public
 keys only.
 
+Keep at most 50 cell releases between two package versions: a client follows the chain from a release down to one its
+`trusted_releases.json` lists for 50 steps at most (`MAX_CHAIN` in `stemseal/update.py`) and takes nothing beyond that.
+Each package version lists the newest cell release in `trusted_releases.json`, which starts the count again.
+
 Withdrawn cells: each `release.json` carries every withdrawal of the releases before it; `stemseal release` refuses to
 write release N when `stemseal/cells/release.json` is not release N-1 as `trusted_releases.json` lists it. Clients also
 keep every withdrawal they have taken, so a release that leaves one out does not bring a cell back.
@@ -52,7 +56,8 @@ Cell folders that update replaced are kept in `~/.stemseal/replaced/`; nothing r
    `stemseal/release_keys.json` in place of the old ones, lists release N in `stemseal/trusted_releases.json`, and
    raises the version; the owner publishes it. The next cell release sets `min_client` to that version and is signed
    with the remaining old key, so that older clients are told to update; after that, releases are signed with the
-   new main key.
+   new main key. Publish one cell release signed with the new main key right after that, so that clients on the new
+   version have a release from a key they hold.
 4. Users are told to update stemseal (README, release notes, an issue).
 
 Rules a client follows for withdrawn keys:
