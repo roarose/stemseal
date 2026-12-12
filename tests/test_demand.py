@@ -85,6 +85,17 @@ class Demand(unittest.TestCase):
         for leak in ("010-1234-5678", "hong@example.com", "110-123-456789"): self.assertNotIn(leak, title + body)
         self.assertIn("3,000,000", title + body)                                 # amounts stay: they are the example
 
+    def test_share_link_opens_for_anyone(self):
+        # GitHub answers 404 to labels=, assignees=, milestone= and projects= for anyone who may not set them (every user but the owner)
+        from urllib.parse import urlsplit, parse_qs
+        hub.request_cell("대출 월 납입액", caller="a")
+        g = hub.demand_summary()[0]
+        u = urlsplit(hub.share_link(g))
+        self.assertEqual(u.path, "/roarose/stemseal/issues/new")
+        q = parse_qs(u.query)
+        self.assertEqual(set(q), {"title", "body"})
+        self.assertEqual((q["title"][0], q["body"][0]), hub.issue_text(g))
+
     def test_misspelt_existing_cell_is_not_demand(self):
         mcp.handle("call_cell", {"cell": "vat_calc", "input": {"amount": 11000}})
         self.assertEqual(demand_rows(), [])
