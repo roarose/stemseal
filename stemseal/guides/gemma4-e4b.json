@@ -1,0 +1,80 @@
+{
+ "id": "gemma4-e4b",
+ "version": "2026-12-12",
+ "match": [
+  "gemma4:e4b*",
+  "*gemma-4-e4b*",
+  "*gemma4-e4b*"
+ ],
+ "source": "official model card and Ollama page, public reports (unmeasured on this hub)",
+ "weaknesses": [
+  "작은 모델(유효 4.5B)이라 자료의 숫자를 다른 곳에 옮겨 적다 틀릴 수 있음 (추정: 엑사온·qwen·llama 실측에서 공통으로 나온 약점, 이 모델에서는 아직 안 잼)",
+  "긴 문맥을 받을 수는 있지만(128K) 긴 글 속 내용을 찾아 쓰는 힘은 약함 (공식: MRCR v2 128k 25.4%)",
+  "여러 단계로 도구를 쓰는 일은 중간 수준 (공식: Tau2 평균 42.2%)",
+  "Ollama 일부 버전에서 생각을 끄면 JSON 형식 지정이 무시되어 글이 섞여 올 수 있음 (사용자 보고, ollama/ollama#14645)",
+  "짧은 메타 지시(다시 쓰기, 비평 등)에 빈 답을 낸 사례가 있음 (사용자 보고 1건, 원인 미확인)"
+ ],
+ "selection": {
+  "max_candidates": 3,
+  "min_score": 0.15,
+  "show_output_keys": true,
+  "show_input_example": true,
+  "decide_by": "output_check",
+  "output_format": "json",
+  "disable_thinking": true,
+  "repair_input": [
+   "unwrap",
+   "rename_single"
+  ],
+  "retry_on_invalid_input": 1,
+  "search_with_request": true,
+  "search_words": false
+ },
+ "prompt_rules": [
+  "후보 세포의 출력 키가 요청이 묻는 값과 같으면 그 세포를 쓰는 편이 낫습니다. 검증된 답이 바로 나오고, 혼자 계산할 때보다 훨씬 정확합니다.",
+  "출력이 요청과 다른 값을 계산하는 세포라면 고르지 않는 편이 낫습니다. 그때는 none 으로 답하면 허브가 그 계산을 새 세포로 만들도록 접수하고, 다음에 다시 찾으면 준비되어 있습니다.",
+  "글쓰기, 번역, 요약, 판단은 세포보다 당신이 직접 하는 편이 잘 맞습니다. 계산과 값 읽기는 세포에 맡기고, 당신은 세포가 돌려준 결과를 보고 판단하면 됩니다.",
+  "입력 값은 자료에 적힌 글자 그대로 옮기는 편이 낫습니다. 단위를 바꾸거나 반올림하거나 다시 쓰면 틀리기 쉽습니다. 세포가 돌려준 숫자도 그대로 쓰세요.",
+  "세포가 거절하거나 되물으면 숫자를 짐작해 채우지 말고, 그 이유나 질문을 그대로 전하는 편이 안전합니다.",
+  "설명 없이 JSON 한 개로만 답하면 허브가 바로 읽고 처리합니다."
+ ],
+ "prompt_rules_en": [
+  "When a candidate cell's output key is the value the request asks for, using that cell works better. You get a verified answer right away, far more accurate than computing it yourself.",
+  "If a cell computes a different value from what the request asks, it is better not to pick it. Answer none; the need is recorded so a new cell can be made, and it may be ready next time.",
+  "Writing, translation, summaries and judgement suit you better than a cell. Leave calculating and reading values to the cell, and judge from the result it returns.",
+  "Copy input values exactly as the data writes them. Converting units, rounding or rewriting them is where mistakes come in. Use the numbers a cell returns as they are, too.",
+  "If a cell refuses or asks a question, do not fill in a guessed number; pass on its reason or question as it is.",
+  "Answer with a single JSON object and no explanation so the hub can read it directly."
+ ],
+ "recommended_use": [
+  "연결: MCP 설정의 STEMSEAL_MODEL 에 gemma4:e4b-it-qat 처럼 Ollama 모델 이름을 그대로 넣으면 이 안내서가 붙는다.",
+  "생각 모드: 세포 고르기와 입력 쓰기는 생각을 끈 채로 쓴다(E4B는 시스템 프롬프트 맨 앞에 <|think|> 가 없으면 꺼진 상태이고, 꺼도 빈 생각 칸을 남기지 않는다). 공식 문서는 함수 호출 정확도에 생각 켜기를 권하므로, 고르기가 자주 틀리면 켜서 비교해 본다.",
+  "JSON 답: Ollama 에서 생각을 끄고 format 을 줬는데 글이 섞여 오면 Ollama 를 올린다(0.31.2 에서 고쳐졌다는 사용자 보고). 안 되면 /api/generate 로 부르거나 생각을 켠다.",
+  "메모리(8GB VRAM 기준, 추정): 내려받는 크기 6.1GB(가중치 5.2GB + 그림 처리부 약 1GB). 문맥을 크게 잡으면 그만큼 더 차지하니 num_ctx 는 8K 안팎에서 시작하고, 다른 모델과 동시에 올리지 않는다.",
+  "긴 자료(표, 기록, 메뉴판)는 프롬프트에 넣지 말고 세포 입력으로 넘긴다. 다른 작은 모델 실측에서 질문당 65초 → 11초, 센서 시험에서 읽는 양 62%였다. 세포가 먼저 읽어 정리하고 모델은 판단만 하는 쪽이 정답이 가장 많았다(ROSE 센서 시험, 엑사온 7.8b).",
+  "모델이 도구를 스스로 부르게 하기보다 프로그램이 find→call 순서를 정해 두고 모델은 후보 하나를 고르게 하는 쪽이 낫다(엑사온 7.8b 센서 시험에서 스스로 부르기는 30문항 중 2번만 제대로 호출). 이 모델에서는 아직 재지 않았다.",
+  "공식 권장 샘플링은 temperature 1.0, top_p 0.95, top_k 64 (Ollama 기본값). 고르기처럼 답이 하나인 일은 temperature 를 낮춰 비교해 볼 만하다(추정)."
+ ],
+ "facts": {
+  "checked": [
+   "유효 4.5B, 임베딩 포함 8B, 42층, 128K 문맥, 글·그림·소리 입력 (Gemma 4 모델 카드)",
+   "Ollama gemma4:e4b-it-qat: Q4_0 QAT, 6.1GB, 태그 vision·tools·thinking·audio (Ollama 모델 페이지)",
+   "생각 켜기: 시스템 프롬프트 맨 앞 <|think|>; E2B·E4B는 꺼도 빈 생각 칸이 없음",
+   "전용 도구 호출 토큰이 있음(<|tool_call>...<tool_call|>), 공식 문서는 정확도를 위해 생각 켜기를 권함",
+   "공식 점수(E4B, it): MMLU Pro 69.4%, Tau2 42.2%, MRCR v2 128k 25.4%, MMMLU 76.6%"
+  ],
+  "estimated": [
+   "숫자 옮겨 적기 약점, max_candidates 3, search_words 끔, num_ctx 8K 시작점, 생각 끔 기본값은 다른 작은 모델 실측과 공개 자료로 정한 출발값이다. ROSE PC 에서 재고 고친다."
+  ]
+ },
+ "sources": [
+  "https://ai.google.dev/gemma/docs/core/model_card_4",
+  "https://ollama.com/library/gemma4:e4b-it-qat",
+  "https://ai.google.dev/gemma/docs/capabilities/function-calling",
+  "https://huggingface.co/google/gemma-4-E4B-it",
+  "https://www.blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/",
+  "https://github.com/ollama/ollama/issues/14645",
+  "https://dev.to/hashevolution/5-empty-responses-from-gemma4e4b-4-hypotheses-0-root-cause-1ggd"
+ ],
+ "style_note": "설득형 문구(water-channel 원칙): 금지·강요 대신 이점과 다음 길을 알려 준다. 작은 모델 실측 교훈(값은 세포가 읽고 모델은 판단)을 반영. 2026-12-12"
+}
