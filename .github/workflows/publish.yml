@@ -29,17 +29,9 @@ jobs:
         run: |
           pip install .
           stemseal verify
-      - name: Release keys and trusted releases are filled in
-        # From 0.2.4 on, update takes only signed releases: a package with no key or no trusted release takes none.
-        run: |
-          python - <<'PY'
-          import json
-          keys = json.load(open("stemseal/release_keys.json"))["keys"]
-          trusted = json.load(open("stemseal/trusted_releases.json"))
-          assert len(keys) >= 2, "stemseal/release_keys.json needs the main and the spare public key"
-          assert trusted, "stemseal/trusted_releases.json lists no cell release"
-          print("%d release keys, trusted releases %s" % (len(keys), ", ".join("cells-" + n for n in sorted(trusted, key=int))))
-          PY
+      - name: Ready to publish (release keys, trusted releases, versions, cells-N out and signed)
+        # From 0.2.4 on, update takes only signed releases: a package with no usable key or no trusted release takes none.
+        run: python tools/check_release_ready.py --online
       - name: Build
         run: |
           pip install build

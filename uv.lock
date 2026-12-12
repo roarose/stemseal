@@ -1,8 +1,0 @@
-version = 1
-revision = 3
-requires-python = ">=3.9"
-
-[[package]]
-name = "stemseal"
-version = "0.2.3"
-source = { editable = "." }
