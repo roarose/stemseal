@@ -55,7 +55,19 @@ class Signer(unittest.TestCase):
         r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "signer", "signer.py")], capture_output=True)
         self.assertEqual(r.returncode, 2); self.assertIn(b"make-keys", r.stdout)
         for bat in glob.glob(os.path.join(ROOT, "tools", "signer", "*.bat")):
-            with open(bat, "rb") as f: self.assertIn(b"python -I ", f.read())
+            with open(bat, "rb") as f: text = f.read()
+            self.assertIn(b'%PY% -I "%~dp0signer.py" ', text); self.assertNotIn(b"\r\r", text)
+            self.assertEqual(text.count(b"\n"), text.count(b"\r\n"))            # cmd needs CRLF line ends
+            text.decode("ascii")
+
+    @unittest.skipUnless(os.name == "nt", "the .bat files run only on Windows")
+    def test_bat_finds_python_and_runs_isolated(self):
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "signer.py"), "w") as f: f.write("import sys; print('ISOLATED %d %s' % (sys.flags.isolated, sys.argv[1]))\n")
+        for bat, mode in (("열쇠만들기.bat", "make-keys"), ("서명하기.bat", "sign")):
+            with open(os.path.join(ROOT, "tools", "signer", bat), "rb") as src, open(os.path.join(d, "run.bat"), "wb") as dst: dst.write(src.read())
+            r = subprocess.run(["cmd", "/c", os.path.join(d, "run.bat")], stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+            self.assertIn(("ISOLATED 1 %s" % mode).encode(), r.stdout, r.stdout + r.stderr)
 
     @unittest.skipUnless(os.name == "nt", "drive types are a Windows matter")
     def test_drive_type_is_read(self):
