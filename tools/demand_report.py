@@ -14,10 +14,9 @@ What it shows:
   repeat        outside accounts with two or more requests (one sign of a place that came back)
   releases      per cells-N tag: downloads of release.json.sig, which `stemseal update` fetches each time it takes
                 that release (a count of fetches, bots and CI included, not of people)
-  gate          stage 1 gate of the roadmap: 5 outside requests and 2 places that came back within 6 weeks of --since
 """
 import json, os, sys, urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime
 
 REPO = "roarose/stemseal"
 API = "https://api.github.com/repos/" + REPO
@@ -76,13 +75,10 @@ def report(since, owner):
         if rel["tag_name"].startswith("cells-") and not rel.get("draft"):
             sig = [a["download_count"] for a in rel.get("assets", []) if a["name"] == "release.json.sig"]
             releases.append({"tag": rel["tag_name"], "published": (rel.get("published_at") or "")[:10], "sig_downloads": sig[0] if sig else 0})
-    deadline = (datetime.strptime(since, "%Y-%m-%d") + timedelta(weeks=6)).strftime("%Y-%m-%d")
     repeat = sorted(a for a, n in per.items() if n >= 2)
-    return {"since": since, "gate_deadline": deadline, "requests": len(rows),
+    return {"since": since, "requests": len(rows),
             "by_state": {s: sum(1 for r in rows if r["state"] == s) for s in ("open", "accepted") + LABELS[1:] + ("shipped",)},
-            "repeat_accounts": repeat, "rows": rows, "releases": releases,
-            "gate": {"outside_requests": "%d/5" % len(rows), "repeat_places_seen_here": "%d/2" % len(repeat),
-                     "note": "places that came back also count when a requester says in an issue that a cell helped; read those by hand"}}
+            "repeat_accounts": repeat, "rows": rows, "releases": releases}
 
 
 def main(argv):
@@ -91,14 +87,13 @@ def main(argv):
     if "--owner" in argv: owner = argv[argv.index("--owner") + 1]
     r = report(since, owner)
     if "--json" in argv: print(json.dumps(r, ensure_ascii=False, indent=1)); return 0
-    print("Cell requests since %s (gate deadline %s)" % (r["since"], r["gate_deadline"]))
+    print("Cell requests since %s" % r["since"])
     print("outside requests: %d   by state: %s" % (r["requests"], ", ".join("%s %d" % kv for kv in r["by_state"].items())))
     for x in r["rows"]:
         print("  #%d %-10s %s by %s  first answer %s d, shipped %s d  %s" % (x["number"], x["state"], x["created"], x["by"],
               x["first_answer_days"] if x["first_answer_days"] is not None else "-", x["shipped_days"] if x["shipped_days"] is not None else "-", x["title"]))
     print("accounts with 2+ requests: %s" % (", ".join(r["repeat_accounts"]) or "-"))
     for x in r["releases"]: print("  %s (%s): release.json.sig fetched %d times" % (x["tag"], x["published"], x["sig_downloads"]))
-    print("gate: outside requests %s, came back %s (%s)" % (r["gate"]["outside_requests"], r["gate"]["repeat_places_seen_here"], r["gate"]["note"]))
     return 0
 
 

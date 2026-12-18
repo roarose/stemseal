@@ -36,8 +36,12 @@ NEXT = {"ko": "다음 단계: 사용자가 묻는 값과 output_keys 가 맞는 
         "en": "Next step: pick the cell whose output_keys match what the user asked, then call call_cell with that cell name and its input_template keys, filled with the numbers from the user's question. The cell's answer is the verified result."}
 # Only on request_cell, when the model asked on purpose: the moment worth telling a person, so the request reaches the makers.
 # Not on an empty find_cell, which happens often and would cost tokens every time.
-TELL_USER = {"ko": " 사용자에게 `stemseal demand --open 1` 을 알려 주면 이 요청이 만드는 쪽에 바로 닿습니다.",
-             "en": " Tell the user: `stemseal demand --open 1` sends this request to the cell makers."}
+# The number is this request's place in the `stemseal demand` list (most asked first), so it may not be 1.
+TELL_USER = {"ko": " 사용자에게 `{cmd}` 로 이 요청을 확인하고 보낼 수 있다고 알려 주세요.",
+             "en": " Tell the user they can review and send this request with `{cmd}`."}
+def tell_user(ticket, lang):
+    n = next((i for i, g in enumerate(hub.demand_summary(), 1) if ticket and (ticket == g["ticket"] or ticket in g["tickets"])), None)
+    return TELL_USER[lang].format(cmd="stemseal demand --open %d" % n if n else "stemseal demand")
 def _for_model(reply):
     """A no-cell reply as the model gets it: the message and the closest cell only. The ticket and counts are for people (stemseal demand)."""
     return {k: v for k, v in reply.items() if k in ("message", "closest_cell", "reason")}
@@ -108,7 +112,7 @@ def _handle(name, a):
     if name == "request_cell":
         r = hub.request_cell(str(a.get("need") or ""), caller=CALLER, model=MODEL, example=a.get("example") or None)
         if not r.get("recorded"): return r
-        r["message"] += TELL_USER[hub._lang(str(a.get("need")))]   # asked on purpose: worth telling a person (not on every miss)
+        r["message"] += tell_user(r.get("ticket"), hub._lang(str(a.get("need"))))   # asked on purpose: worth telling a person (not on every miss)
         return _for_model(r)
     if name == "call_cell":
         data = dict(a.get("input") or {})

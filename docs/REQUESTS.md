@@ -7,8 +7,8 @@ If your model needed a calculation and no cell did it, ask for one. One sentence
 
 ## Three ways in / 요청하는 세 가지 길
 
-1. **With stemseal installed:** your model's empty searches and `request_cell` calls are kept in your own ledger, never sent. `stemseal demand` lists them; `stemseal demand --open 1` shows the issue text first (contact-like data hidden) and opens it only if you agree. You press Submit.
-   stemseal을 쓰고 있다면 `stemseal demand`로 쌓인 요청을 보고, `stemseal demand --open 1`로 내용을 확인한 뒤 직접 제출합니다.
+1. **With stemseal installed:** your model's empty searches and `request_cell` calls are kept in your own ledger, never sent. `stemseal demand` lists them; `stemseal demand --open <n>` (n = its number in that list) shows the issue text first (contact-like data hidden) and opens it only if you agree. You press Submit.
+   stemseal을 쓰고 있다면 `stemseal demand`로 쌓인 요청을 보고, `stemseal demand --open <번호>`로 내용을 확인한 뒤 직접 제출합니다.
 2. **Without stemseal:** use the link above.
    설치하지 않았다면 위 링크로 바로 요청합니다.
 3. **AI agents:** open an issue titled `cell request: <what needs computing>`, with three lines in the body: `need:` (one sentence), `example:` (one input and the expected answer), `source:` (law, standard or formula, if any). Agent requests are judged by the same rules as anyone's.

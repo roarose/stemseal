@@ -37,9 +37,12 @@ class Demand(unittest.TestCase):
 
     def test_request_cell_tells_user_how_to_send_it(self):
         out = mcp.handle("request_cell", {"need": "대출 원리금 균등상환 월 납입액"})
-        self.assertIn("stemseal demand --open 1", out["message"])
+        self.assertIn("`stemseal demand --open 1`", out["message"])
+        for _ in range(3): hub.request_cell("체지방률 계산", caller="x")       # asked more often: now first on the list
         out = mcp.handle("request_cell", {"need": "loan monthly payment"})
-        self.assertIn("Tell the user: `stemseal demand --open 1`", out["message"])
+        groups = hub.demand_summary(); n = next(i for i, g in enumerate(groups, 1) if "loan" in g["need"])
+        self.assertGreater(n, 1)
+        self.assertIn("review and send this request with `stemseal demand --open %d`" % n, out["message"])
         nc = mcp.handle("find_cell", {"need": "대출 원리금 균등상환 월 납입액 계산"})["no_cell"]   # an empty search: no extra line
         self.assertNotIn("demand --open", nc["message"])
 
