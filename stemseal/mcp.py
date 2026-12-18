@@ -34,6 +34,14 @@ def _card(h, lang):
     return card
 NEXT = {"ko": "다음 단계: 사용자가 묻는 값과 output_keys 가 맞는 세포를 골라, call_cell 에 그 cell 이름과 input_template 의 키를 쓰고 값은 사용자 질문의 숫자로 채워 부르세요. 세포의 답이 검증된 정답입니다.",
         "en": "Next step: pick the cell whose output_keys match what the user asked, then call call_cell with that cell name and its input_template keys, filled with the numbers from the user's question. The cell's answer is the verified result."}
+# Only on request_cell, when the model asked on purpose: the moment worth telling a person, so the request reaches the makers.
+# Not on an empty find_cell, which happens often and would cost tokens every time.
+# The number is this request's place in the `stemseal demand` list (most asked first), so it may not be 1.
+TELL_USER = {"ko": " 사용자에게 `{cmd}` 로 이 요청을 확인하고 보낼 수 있다고 알려 주세요.",
+             "en": " Tell the user they can review and send this request with `{cmd}`."}
+def tell_user(ticket, lang):
+    n = next((i for i, g in enumerate(hub.demand_summary(), 1) if ticket and (ticket == g["ticket"] or ticket in g["tickets"])), None)
+    return TELL_USER[lang].format(cmd="stemseal demand --open %d" % n if n else "stemseal demand")
 def _for_model(reply):
     """A no-cell reply as the model gets it: the message and the closest cell only. The ticket and counts are for people (stemseal demand)."""
     return {k: v for k, v in reply.items() if k in ("message", "closest_cell", "reason")}
@@ -103,7 +111,9 @@ def _handle(name, a):
     if name == "list_cells": return {"cells": [{k: c[k] for k in ("cell", "version", "description", "description_en", "required_inputs")} for c in hub.list_cells()]}
     if name == "request_cell":
         r = hub.request_cell(str(a.get("need") or ""), caller=CALLER, model=MODEL, example=a.get("example") or None)
-        return _for_model(r) if r.get("recorded") else r
+        if not r.get("recorded"): return r
+        r["message"] += tell_user(r.get("ticket"), hub._lang(str(a.get("need"))))   # asked on purpose: worth telling a person (not on every miss)
+        return _for_model(r)
     if name == "call_cell":
         data = dict(a.get("input") or {})
         if a.get("input_file"):
