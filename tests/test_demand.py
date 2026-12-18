@@ -35,6 +35,14 @@ class Demand(unittest.TestCase):
         self.assertFalse(mcp.handle("request_cell", {}).get("recorded", True))           # empty need: told what to say, nothing logged
         self.assertEqual(len(demand_rows()), 1)
 
+    def test_request_cell_tells_user_how_to_send_it(self):
+        out = mcp.handle("request_cell", {"need": "대출 원리금 균등상환 월 납입액"})
+        self.assertIn("stemseal demand --open 1", out["message"])
+        out = mcp.handle("request_cell", {"need": "loan monthly payment"})
+        self.assertIn("Tell the user: `stemseal demand --open 1`", out["message"])
+        nc = mcp.handle("find_cell", {"need": "대출 원리금 균등상환 월 납입액 계산"})["no_cell"]   # an empty search: no extra line
+        self.assertNotIn("demand --open", nc["message"])
+
     def test_alike_requests_are_one_group(self):
         hub.request_cell("대출 원리금 균등상환 월 납입액", caller="a")
         hub.request_cell("대출 원리금 균등상환 월 납입액 3000000", caller="b")   # numbers are data, not a new need
