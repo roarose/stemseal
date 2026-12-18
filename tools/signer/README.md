@@ -7,6 +7,9 @@
 1. 이 폴더(`tools/signer`)를 **주 USB와 예비 USB 둘 다**에 복사합니다. 그다음에는 USB 안의 것만 씁니다.
    도구는 작업 스레드가 알려 준 커밋(검수를 거쳐 병합된 직후)에서 받은 ZIP의 것을 씁니다.
 2. 명령 창에서 한 번 실행합니다: `python -m pip install cryptography`
+   "Python was not found"가 나오면 `py -3 -m pip install cryptography`, 그것도 안 되면 설치된 파이썬의 전체 경로로
+   실행합니다(예: `"%LOCALAPPDATA%\Programs\Python\Python312\python.exe" -m pip install cryptography`). `.bat` 파일은
+   `python`, `py -3`, 그 설치 폴더 순서로 파이썬을 스스로 찾습니다.
    도구는 `python -I`로 실행되어 사용자 폴더에만 설치된 꾸러미는 읽지 않습니다. 설치했는데도 "cryptography 꾸러미가
    필요합니다"가 나오면 관리자 권한 명령 창에서 `python -m pip install --no-user cryptography`를 실행합니다.
 

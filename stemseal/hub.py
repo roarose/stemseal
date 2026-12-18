@@ -700,10 +700,12 @@ def issue_text(group):
     title = ("cell request %s: %s" % (g["ticket"], re.sub(r"\s+", " ", need).strip()))[:120]
     return title, body[:1800]
 def share_link(group):
-    """A prefilled GitHub cell-request issue. Opening it is the user's choice; stemseal never sends it. The repository is public."""
+    """A prefilled GitHub cell-request issue. Opening it is the user's choice; stemseal never sends it. The repository is public.
+    Only title and body: GitHub answers 404 to a labels= link for anyone who may not label issues, which is every user but
+    the owner. The title starts with "cell request", and the owner labels the issue."""
     from urllib.parse import quote
     title, body = issue_text(group)
-    return "%s/issues/new?labels=cell-request&title=%s&body=%s" % (REPO, quote(title), quote(body))
+    return "%s/issues/new?title=%s&body=%s" % (REPO, quote(title), quote(body))
 
 PROMISE = {   # short on purpose: a model pays for every token of it, on every miss
  "ko": "검증된 세포가 아직 없습니다. 요청을 기록했고({n}번째), 요청이 모이는 순서대로 만듭니다. 지금은 직접 답하되 검증되지 않은 답이라고 밝혀 주세요. 다음에 find_cell 로 다시 찾으면 세포가 있을 수 있습니다.",
