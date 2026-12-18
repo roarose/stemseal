@@ -1,0 +1,647 @@
+{
+ "format": 2,
+ "release": 1,
+ "min_client": "0.2.4",
+ "created_at": "2026-12-18T05:49:27+00:00",
+ "previous_index_sha256": null,
+ "cells": {
+  "annual_leave_days": {
+   "1.0": {
+    "files": {
+     "cell.py": "2cf7029ba701c8fb927fd724b57a547e897fca9adb06e66979a5faa5d95d0f46",
+     "contract.json": "4ea8cef88f7ca7725392ce1b1f78961e81d8d2d1b4078660f3bf971285812fb9",
+     "gt_cases.json": "607621becb16a2b14d9f7ec554f466f58f9ca85bdfd4535cb1a1e0db34f6c14e",
+     "lock.json": "c385e1a31755845a799354c0b7192fca68b0dc83f744cbd96e8a67736dba4af4"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:09+00:00",
+    "description": "근속 연수로 연차 일수(1년 이상 15일, 이후 2년마다 1일, 최대 25일).",
+    "description_en": "Annual paid leave days from years of service (Korean labor law: 15 days after 1 year, +1 every 2 years, max 25).",
+    "answers": []
+   }
+  },
+  "currency_convert": {
+   "1.0": {
+    "files": {
+     "cell.py": "8b9085b6ea582216759bbad400fa4d45b88210a36785dd365dc279580b440bd5",
+     "contract.json": "f2bdfd0d9a62d4986f3fa1690f2af0c074eee30456b43cb90cd06587a23e8104",
+     "gt_cases.json": "700f5a938543cef741317e0d1c580b100ffe2bfe4d093f2fcce1929f46bce07d",
+     "lock.json": "c29a9f68df490bf89089df49e5b14d44bd6c6aaac614fb4bd99d4c8dca946817"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:08+00:00",
+    "description": "외화 금액을 환율(1단위당 원)로 원화 환산, 원 미만 버림.",
+    "description_en": "Convert a foreign currency amount to Korean won at a given rate (won per unit), truncating below 1 won.",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "8086aa697dcf1bd9ea049b81e4467004da4a4b20d59317220ad7f881c6e977f8",
+     "contract.json": "da49e218e5829fee7b1de3ca24dddcd1bf84f7d0355be70c3f386bb511e5518e",
+     "gt_cases.json": "c5638253ce500eebbf937bfc8fa2c214b4be77650d622dd2f138d24808608571",
+     "lock.json": "9557548dc4103708454f55da1b08d1f059eebfa84c873758d5ffd835d73762bc"
+    },
+    "tier": "sealed",
+    "gt": 32,
+    "locked_at": "2026-11-19T03:05:05+00:00",
+    "description": "외화 금액을 환율(1단위당 원)로 원화 환산, 원 미만 버림.",
+    "description_en": "Convert a foreign currency amount to Korean won at a given rate (won per unit), truncating below 1 won.",
+    "answers": []
+   }
+  },
+  "food_calories": {
+   "1.0": {
+    "files": {
+     "cell.py": "f6303f34c4f034a531fa71aa2f75076158e0b0d095c8abbb1586d9bce961c805",
+     "contract.json": "578b1cc3f0b74e1e396c8028f80c0610fd62565f86c3eb9a37e89ddef7dc6c36",
+     "gt_cases.json": "a4cef29b83b15c088417f0d5871968d44f1e86168800c68b0d12ecddd57f6348",
+     "lock.json": "b0cefd0398be4ed688b6498b753aadea3855d850e9b15ad4f0af944f71898f7d"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:09+00:00",
+    "description": "100g당 열량과 먹은 양(g)으로 섭취 열량(kcal).",
+    "description_en": "Calories eaten (kcal) from kcal per 100 g and grams eaten.",
+    "answers": []
+   }
+  },
+  "geometric_mean_growth": {
+   "1.0": {
+    "files": {
+     "cell.py": "6cab69e643547e7606ace91786dc1c1dc832e8b99565ccabc2fe03c121c1105a",
+     "contract.json": "b47a1fd57d919010ca55410390c5d7df0dd1aba7883c157164b8a4632a475198",
+     "gt_cases.json": "29186704d82f486eede479ba05c03e258a682e4743d6372367c86712759305bf",
+     "lock.json": "cf4a57c268a646ebf74fc9b10c57b397ce08d87542665b318f991d9911c4d3b6",
+     "baseline.json": "41c7af84ae65383064f7b17d9bd34b185d0a2c31152b30aaeec140c19624162b"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:07+00:00",
+    "description": "성장률 목록(소수)의 기하평균 성장률(%).",
+    "description_en": "Geometric mean growth rate (%) of a list of period growth rates (decimals).",
+    "answers": []
+   }
+  },
+  "korean_amount": {
+   "1.0": {
+    "files": {
+     "cell.py": "745203537b4e401bac9283fc9854350b03bbf97add22d7cd8cf45a1c641f0737",
+     "contract.json": "74c9288067e88667e0cd0c30911629a81c7dc42cba89f02a781f7a570f49f963",
+     "gt_cases.json": "b6aeb8937600ed90a5c15e2ea65d2cb1727cfe3c98491ef8244bfd066b5731f0",
+     "lock.json": "557b1574f435ef763f03dfd9636e377e12c9c72e8dff7357eee20fb2347447fc"
+    },
+    "tier": "sealed",
+    "gt": 28,
+    "locked_at": "2026-11-20T04:14:53+00:00",
+    "description": "손님이 말한 금액·수량 한 덩어리를 숫자로 읽는다. '만이천구백원' 12900원, '9천5백원' 9500원, '2만3천원', '두 잔' 2잔, '열두 개', '3인분', '10%'. 숫자와 단위(원, 잔, 개, 인분, %)를 돌려준다. question을 함께 주면 그 말이 손님 문장에 실제로 있는지 확인하고 없으면 거절한다.",
+    "description_en": "Reads one amount or count as the customer said it in Korean: '만이천구백원' 12900 won, '9천5백원', '두 잔' 2 cups, '10%'. Returns the number and its unit. With question, refuses text that is not in the customer's sentence.",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "c38ac7029fb961e043b6ec4becb4a3503021f78d6867b1baaa4c8a4c52bae7fc",
+     "contract.json": "74c9288067e88667e0cd0c30911629a81c7dc42cba89f02a781f7a570f49f963",
+     "gt_cases.json": "e07efb3162907cd53ab06765c82cb1453eb34526fdb66bd22187fabf88a92c67",
+     "lock.json": "ccfa5617b7e6dc8028a729fce2731152d6e71f5b3871906862a6ddb594f06b03"
+    },
+    "tier": "sealed",
+    "gt": 31,
+    "locked_at": "2026-11-20T05:12:31+00:00",
+    "description": "손님이 말한 금액·수량 한 덩어리를 숫자로 읽는다. '만이천구백원' 12900원, '9천5백원' 9500원, '2만3천원', '두 잔' 2잔, '열두 개', '3인분', '10%'. 숫자와 단위(원, 잔, 개, 인분, %)를 돌려준다. question을 함께 주면 그 말이 손님 문장에 실제로 있는지 확인하고 없으면 거절한다.",
+    "description_en": "Reads one amount or count as the customer said it in Korean: '만이천구백원' 12900 won, '9천5백원', '두 잔' 2 cups, '10%'. Returns the number and its unit. With question, refuses text that is not in the customer's sentence.",
+    "answers": []
+   },
+   "3.0": {
+    "files": {
+     "cell.py": "68a9ece23c99962429674b139bc419f6651d7cc0fba8e24be8b106371af36beb",
+     "contract.json": "be53bdca1ecbe0d5ef95a7ee7296fdddd8c18c942158060cd53da84ff5e82f2e",
+     "gt_cases.json": "02d14c2da25da03cedf1463f316c4511907e55d1d386e5216c3db72e15d45518",
+     "lock.json": "8fa25c5a49538fc416252b32b72beec244f1dd3989903bd127300b2a5d9b16d7"
+    },
+    "tier": "sealed",
+    "gt": 37,
+    "locked_at": "2026-11-20T08:33:54+00:00",
+    "description": "손님이 말한 금액·수량 한 덩어리를 숫자로 읽는다. '만삼천구백원' 13900원, '9천5백원' 9500원, '2만3천원', '두 잔' 2잔, '열두 개', '3인분', '10%'. 숫자와 단위(원, 잔, 개, 인분, %)를 돌려준다. question을 함께 주면 그 말이 손님 문장에 실제로 있는지 확인하고 없으면 거절한다. 고유어 수는 '아흔아홉'까지 읽는다.",
+    "description_en": "Reads one amount or count as the customer said it in Korean: '만삼천구백원' 13900 won, '9천5백원', '두 잔' 2 cups, '10%'. Returns the number and its unit. With question, refuses text that is not in the customer's sentence. Native Korean counts read up to 99.",
+    "answers": []
+   }
+  },
+  "menu_order_total": {
+   "1.0": {
+    "files": {
+     "cell.py": "6e838bfd2a9e78d828e84e085f995b36c6d3751f9021c40b7bdbc28f92a9a0e1",
+     "contract.json": "9ce4cc8756dbe4ed32e20fb3894a55f9c9dcf83a41306198b10e39f300805eb7",
+     "gt_cases.json": "460e8fda2b69f390bf325f2110a67e23ee83efda0931caddb118943e80ee6960",
+     "lock.json": "21a7dbe66289641cf7e01573eb488004f3eb7e65a8da43c0d0a25e2d9cbe500b"
+    },
+    "tier": "sealed",
+    "gt": 28,
+    "locked_at": "2026-11-20T08:26:12+00:00",
+    "description": "손님이 말한 메뉴 이름과 수량('김치찌개 3인분', '콜라 두 개')을 가게 메뉴판(menu)에서 찾아 가격을 붙이고 합계를 낸다. 가격은 손님이나 모델이 아니라 메뉴판에서만 가져온다. 이름이 여러 메뉴에 걸리거나, 크기(소/대, 2마리/4마리)가 빠졌거나, '2인 이상' 메뉴를 1인분 시키거나, 메뉴판에 없으면 계산하지 않고 ask_customer에 손님께 할 질문을 준다. '포장'이라는 말이 있으면 포장 메뉴를 고른다. 세트 이름('한상 3인')은 '3인분'으로 시켜도 한 세트로 센다.",
+    "description_en": "Order total from a customer's dish names and counts, priced only from the store's menu. When the words fit several dishes, miss a size, break a minimum-people rule, or are not on the menu, it does not compute: answer_ready is false and ask_customer holds the question to ask.",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "57917c0a20302f5b2ed3fea96aac1b444e589a31431f0b4bcbd9c28609712bc4",
+     "contract.json": "fc900092bc5f1caeec6eed7f3c5e49be9abf7968f986eb09c13ff17fc88e535c",
+     "gt_cases.json": "575d9e956fc292e710c262c43ed2f8be72a10d34cdf812fde89d0526fa2c6a5b",
+     "lock.json": "daea64fa42dea43eafc83a8e1c3119f360670a57074c3bd51096f6ea521aa125"
+    },
+    "tier": "sealed",
+    "gt": 33,
+    "locked_at": "2026-11-20T08:26:12+00:00",
+    "description": "손님이 말한 메뉴 이름('김치찌개', '콜라')을 가게 메뉴판(menu)에서 찾아 가격을 붙이고 합계를 낸다. 가격은 손님이나 모델이 아니라 메뉴판에서만 가져온다. 이름이 여러 메뉴에 걸리거나, 크기(소/대, 2마리/4마리)가 빠졌거나, '2인 이상' 메뉴를 1인분 시키거나, 메뉴판에 없으면 계산하지 않고 ask_customer에 손님께 할 질문을 준다. '포장'이라는 말이 있으면 포장 메뉴를 고른다. 세트 이름('한상 3인')은 '3인분'으로 시켜도 한 세트로 센다. 수량은 세포가 손님 문장에서 메뉴 이름 바로 뒤의 말('두 병', '3인분', '하나')을 직접 읽는다. 메뉴 이름 속 숫자('한상 4인', '만두 4개')는 수량이 아니다. 손님이 말한 메뉴가 items에 빠지면 거절한다.",
+    "description_en": "Order total from a customer's dish names and counts, priced only from the store's menu. When the words fit several dishes, miss a size, break a minimum-people rule, or are not on the menu, it does not compute: answer_ready is false and ask_customer holds the question to ask. The cell reads each count itself from the words right after the dish name; numbers inside a dish name are not counts. A dish the customer named but left out of items is refused.",
+    "answers": []
+   },
+   "3.0": {
+    "files": {
+     "cell.py": "2323f4a3e79cb5509b441217a01435d99fcdf8625a66ed8c7587b9857496abb9",
+     "contract.json": "2394083036b13429e6e0eadac274b98548a9825499f7b02d134bc2e1449dbbac",
+     "gt_cases.json": "6af520447bc63e6d855e469befaf87f3e21793d6da3e2c37c854c948c6c87eda",
+     "lock.json": "c0227cfaa13da757d3bb00594f8e373a64f8adbc58815cb6f89b0cc91002e635"
+    },
+    "tier": "sealed",
+    "gt": 65,
+    "locked_at": "2026-11-20T09:05:00+00:00",
+    "description": "손님이 말한 메뉴 이름('김치찌개', '콜라')을 가게 메뉴판(menu)에서 찾아 가격을 붙이고 합계를 낸다. 가격은 손님이나 모델이 아니라 메뉴판에서만 가져온다. 이름이 여러 메뉴에 걸리거나, 크기(소/대, 2마리/4마리)가 빠졌거나, '2인 이상' 메뉴를 1인분 시키거나, 메뉴판에 없으면 계산하지 않고 ask_customer에 손님께 할 질문을 준다. '포장'이라는 말이 있으면 포장 메뉴를 고른다. 세트 이름('한상 3인')은 '3인분'으로 시켜도 한 세트로 센다. 수량은 세포가 손님 문장에서 메뉴 이름 바로 뒤의 말('두 병', '3인분', '하나')을 직접 읽는다. 메뉴 이름 속 숫자('한상 4인', '만두 4개')는 수량이 아니다. 손님이 말한 메뉴가 items에 빠지면 거절한다. 수량은 메뉴 이름 바로 뒤, 없으면 바로 앞('두 개 계란말이')에서 읽고 1~99만 받는다. '한두 개', 0, 100 이상, 어느 메뉴의 것인지 모를 수량('2인분, 아니 3인분')은 되묻는다. 수량 말이 없어 1개로 친 메뉴는 qty_assumed에 적는다.",
+    "description_en": "Order total from a customer's dish names and counts, priced only from the store's menu. When the words fit several dishes, miss a size, break a minimum-people rule, or are not on the menu, it does not compute: answer_ready is false and ask_customer holds the question to ask. The cell reads each count itself from the words right after the dish name; numbers inside a dish name are not counts. A dish the customer named but left out of items is refused. Counts are read right after the dish name, else right before it, 1 to 99 only. A range ('한두 개'), 0, over 99, or a count that belongs to no dish ('2인분, 아니 3인분') is asked back. Dishes counted as one because no count was said are listed in qty_assumed.",
+    "answers": []
+   },
+   "4.0": {
+    "files": {
+     "cell.py": "41e69fd743d6ac258a9c5005966776400c35e59838afde314328627e7a20e59c",
+     "contract.json": "a414164f78b747f0c3d4db70300a58f27dcae3e5cdb4f33ed78cd36c623a3c3e",
+     "gt_cases.json": "85934c6e1ce48b426402637320447e111652de35e964bc40a7d9808e3480ae40",
+     "lock.json": "19f88ccd68fa505a77d807f886f5371cec31cc45fa2bfe671d3e2d63879eca23"
+    },
+    "tier": "sealed",
+    "gt": 86,
+    "locked_at": "2026-11-20T08:47:46+00:00",
+    "description": "손님이 말한 메뉴 이름('김치찌개', '콜라')을 가게 메뉴판(menu)에서 찾아 가격을 붙이고 합계를 낸다. 가격은 손님이나 모델이 아니라 메뉴판에서만 가져온다. 이름이 여러 메뉴에 걸리거나, 크기(소/대, 2마리/4마리)가 빠졌거나, '2인 이상' 메뉴를 1인분 시키거나, 메뉴판에 없으면 계산하지 않고 ask_customer에 손님께 할 질문을 준다. '포장'이라는 말이 있으면 포장 메뉴를 고른다. 세트 이름('한상 3인')은 '3인분'으로 시켜도 한 세트로 센다. 수량은 세포가 손님 문장에서 메뉴 이름 바로 뒤의 말('두 병', '3인분', '하나')을 직접 읽는다. 메뉴 이름 속 숫자('한상 4인', '만두 4개')는 수량이 아니다. 손님이 말한 메뉴가 items에 빠지면 거절한다. 수량은 메뉴 이름 바로 뒤, 없으면 바로 앞('두 개 계란말이')에서 읽고 1~99만 받는다. '한두 개', 0, 100 이상, 어느 메뉴의 것인지 모를 수량('2인분, 아니 3인분')은 되묻는다. 수량 말이 없어 1개로 친 메뉴는 qty_assumed에 적는다. 수량을 '씩', '각각'으로 나눠 말하면 앞에 나열한 메뉴에 같이 붙이고, 사람 수·횟수와 곱해야 하거나('하나씩 두 명') '모두 두 개'처럼 애매하면 되묻는다. 문장에 수량 말이 있는데 이 메뉴에만 없으면 1개로 치지 않고 되묻는다. 수량 말이 아예 없을 때만 1개로 치고 qty_assumed에 적는다.",
+    "description_en": "Order total from a customer's dish names and counts, priced only from the store's menu. When the words fit several dishes, miss a size, break a minimum-people rule, or are not on the menu, it does not compute: answer_ready is false and ask_customer holds the question to ask. The cell reads each count itself from the words right after the dish name; numbers inside a dish name are not counts. A dish the customer named but left out of items is refused. Counts are read right after the dish name, else right before it, 1 to 99 only. A range ('한두 개'), 0, over 99, or a count that belongs to no dish ('2인분, 아니 3인분') is asked back. Dishes counted as one because no count was said are listed in qty_assumed. A count said 'each' ('씩', '각각') covers the dishes listed before it; per person or per time ('하나씩 두 명') or '모두 두 개' is asked back. If the sentence has counts but none for a dish, the dish is asked back; only with no count anywhere is it one, listed in qty_assumed.",
+    "answers": []
+   },
+   "5.0": {
+    "files": {
+     "cell.py": "a4694d385d2de147db641201f972eccb4efc789705ea8de87554ffff97ef397d",
+     "contract.json": "d0e2c08c49936aad3878a9903795f052c7ac01124b0318834a0a52a5c5a39765",
+     "gt_cases.json": "9e3a3b9f7a3e738469cc9efcc43bdfbb7d074a784e56337c40da3cd39880a0f7",
+     "lock.json": "e7c91285912b5a9b647461de5ab45ece42272f396bd11ad8e4667d5bb2c814a6"
+    },
+    "tier": "sealed",
+    "gt": 92,
+    "locked_at": "2026-11-20T09:04:45+00:00",
+    "description": "손님이 말한 메뉴 이름('김치찌개', '콜라')을 가게 메뉴판(menu)에서 찾아 가격을 붙이고 합계를 낸다. 가격은 손님이나 모델이 아니라 메뉴판에서만 가져온다. 이름이 여러 메뉴에 걸리거나, 크기(소/대, 2마리/4마리)가 빠졌거나, '2인 이상' 메뉴를 1인분 시키거나, 메뉴판에 없으면 계산하지 않고 ask_customer에 손님께 할 질문을 준다. '포장'이라는 말이 있으면 포장 메뉴를 고른다. 세트 이름('한상 3인')은 '3인분'으로 시켜도 한 세트로 센다. 수량은 세포가 손님 문장에서 메뉴 이름 바로 뒤의 말('두 병', '3인분', '하나')을 직접 읽는다. 메뉴 이름 속 숫자('한상 4인', '만두 4개')는 수량이 아니다. 손님이 말한 메뉴가 items에 빠지면 거절한다. 수량은 메뉴 이름 바로 뒤, 없으면 바로 앞('두 개 계란말이')에서 읽고 1~99만 받는다. '한두 개', 0, 100 이상, 어느 메뉴의 것인지 모를 수량('2인분, 아니 3인분')은 되묻는다. 수량 말이 없어 1개로 친 메뉴는 qty_assumed에 적는다. 수량을 '씩', '각각'으로 나눠 말하면 앞에 나열한 메뉴에 같이 붙이고, 사람 수·횟수와 곱해야 하거나('하나씩 두 명') '모두 두 개'처럼 애매하면 되묻는다. 문장에 수량 말이 있는데 이 메뉴에만 없으면 1개로 치지 않고 되묻는다. 수량 말이 아예 없을 때만 1개로 치고 qty_assumed에 적는다. 넘긴 이름이 손님이 말한 더 긴 메뉴 이름의 일부면('치즈 계란찜' 속 '계란찜') 그 긴 메뉴로 읽는다.",
+    "description_en": "Order total from a customer's dish names and counts, priced only from the store's menu. When the words fit several dishes, miss a size, break a minimum-people rule, or are not on the menu, it does not compute: answer_ready is false and ask_customer holds the question to ask. The cell reads each count itself from the words right after the dish name; numbers inside a dish name are not counts. A dish the customer named but left out of items is refused. Counts are read right after the dish name, else right before it, 1 to 99 only. A range ('한두 개'), 0, over 99, or a count that belongs to no dish ('2인분, 아니 3인분') is asked back. Dishes counted as one because no count was said are listed in qty_assumed. A count said 'each' ('씩', '각각') covers the dishes listed before it; per person or per time ('하나씩 두 명') or '모두 두 개' is asked back. If the sentence has counts but none for a dish, the dish is asked back; only with no count anywhere is it one, listed in qty_assumed. A name that is part of a longer dish name the customer said is read as that dish.",
+    "answers": []
+   },
+   "6.0": {
+    "files": {
+     "cell.py": "a78a57b3c80605f3ad06b866db992abc75dd3cd0b05a86bc2e1afaeb449e2a7c",
+     "contract.json": "0652895ad1ff4d45c34d796e6b112a63ccc3f2c8999ea751e8409d9308120b5d",
+     "gt_cases.json": "7d6a08b05d1d836e5449bfd167f5582ac3c2c825c1011c8079c8f02ad2fc969e",
+     "lock.json": "6e238cdba2fb77a203fa44be11e865d6e4bd3dcd233f55b48a399361a3381678"
+    },
+    "tier": "sealed",
+    "gt": 121,
+    "locked_at": "2026-11-20T09:08:01+00:00",
+    "description": "손님이 말한 메뉴 이름을 가게 메뉴판(menu)에서 찾아 메뉴판 가격으로만 합계를 낸다. 수량은 세포가 손님 문장에서 직접 읽는다(메뉴 이름 바로 뒤, 없으면 바로 앞: '두 병', '3인분', '둘에요', '하나 주시고'). 문장 전체를 읽어 메뉴 이름, 수량, 조사를 쓰고 나서도 수량일 수 있는 말('둘', '두 통', '넷이', '7')이 남으면 계산하지 않고 되묻는다. 수량 말이 없는 메뉴는 1개로 치고 qty_assumed에 적는다. 되묻는 경우(answer_ready false, ask_customer에 질문): 이름이 여러 메뉴에 걸림, 크기가 빠짐, '2인 이상' 메뉴를 1인분, 메뉴판에 없음, '한두 개' 같은 범위, 0이나 100 이상, 주인 없는 수량, '하나씩 두 명'처럼 곱해야 하는 말. '씩', '각각'은 앞에 나열한 메뉴에도 붙인다. 메뉴 이름 속 숫자('한상 4인')는 수량이 아니고, 넘긴 이름이 손님이 말한 더 긴 메뉴 이름의 일부면 그 긴 메뉴로 읽는다. 손님이 말한 메뉴가 items에 빠지면 거절한다.",
+    "description_en": "Order total from the customer's dish names, priced only from the store's menu. The cell reads each count from the sentence itself (right after the dish name, else right before it). It reads the whole sentence: once dish names, their counts and particles are used up, any number word left over ('둘', '두 통', '넷이', '7') means it asks instead of computing. A dish with no count is one, listed in qty_assumed. It asks back (answer_ready false, ask_customer) when a name fits several dishes, a size is missing, a minimum-people dish is ordered for one, the dish is not on the menu, a count is a range, 0 or over 99, belongs to no dish, or must be multiplied by people ('하나씩 두 명'). '씩'/'각각' also covers the dishes listed before it. Numbers inside a dish name are not counts; a name inside a longer dish name the customer said reads as that dish. A dish the customer named but left out of items is refused.",
+    "answers": []
+   },
+   "7.0": {
+    "files": {
+     "cell.py": "bac02225be70e20456bd2295670b608ab4f599eb849f2c231e9c31e47c5561b3",
+     "contract.json": "de8052203e28b18ebbd20567d020316fe8c7693aeabb4621ba0495339f16a378",
+     "gt_cases.json": "d7130a576b28a1f14d5a04e50192f21ac524507ad8ce00f05b769652daf4264d",
+     "lock.json": "3271fce7b4b42f2f18b3ba62ae6cdee1927239ce92ba70605c261acdb9d1feb4"
+    },
+    "tier": "sealed",
+    "gt": 143,
+    "locked_at": "2026-11-20T09:25:59+00:00",
+    "description": "손님이 말한 메뉴 이름을 가게 메뉴판(menu)에서 찾아 메뉴판 가격으로만 합계를 낸다. 수량은 세포가 손님 문장에서 직접 읽는다(메뉴 이름 바로 뒤, 없으면 바로 앞: '두 병', '3인분', '둘에요', '하나 주시고'). 읽지 못한 말이 있으면 계산하지 않는다: 메뉴 이름, 수량, 조사와 주문 말('주세요', '포장', '그리고' 같은 허용 목록)을 쓰고 남은 말이 하나라도 있으면('너이', '투', '두 개 반', '사람 수대로') ask_customer로 되묻는다. 수량 말이 없는 메뉴는 1개로 치고 qty_assumed에 적는다. 그 밖에 되묻는 경우: 이름이 여러 메뉴에 걸림, 크기가 빠짐, '2인 이상' 메뉴를 1인분, 메뉴판에 없음, 범위('한두 개'), 0이나 100 이상, 주인 없는 수량, '하나씩 두 명'. '씩', '각각'은 앞에 나열한 메뉴에도 붙인다. 메뉴 이름 속 숫자('한상 4인')는 수량이 아니다. 손님이 말한 메뉴가 items에 빠지면 거절한다.",
+    "description_en": "Order total from the customer's dish names, priced only from the store's menu; the cell reads each count from the sentence itself. It computes only when nothing unread is left: after dish names, counts, particles and order words on its ignore list ('주세요', '포장', '그리고'), any other word left ('너이', '투', '두 개 반', '사람 수대로') makes it ask back. A dish with no count is one, listed in qty_assumed. It also asks back for a name that fits several dishes, a missing size, a minimum-people dish for one, a dish not on the menu, a range, 0 or over 99, a count that belongs to no dish, or a count per person. '씩'/'각각' covers the dishes listed before it. Numbers inside a dish name are not counts. A dish the customer named but left out of items is refused.",
+    "answers": []
+   },
+   "8.0": {
+    "files": {
+     "cell.py": "fe74c59a670f34eacc84e16fa6fc1b07dccf403a00c7ae3ffa3f4b828edb83f7",
+     "contract.json": "916a2328e9acc944e5d2cbda3d38b4b8ce5933caa8c55a9928f7f8bbbd3e04ff",
+     "gt_cases.json": "27393504b6a0a241239bbc31b13544c654eb3e8a0ea5c25cc2bf2073bbf9b9e3",
+     "lock.json": "c326743b7aaa37fe336c487665546026ef7b19464da2c6cae0df458b648e644d"
+    },
+    "tier": "sealed",
+    "gt": 152,
+    "locked_at": "2026-11-20T09:39:31+00:00",
+    "description": "손님이 말한 메뉴 이름을 가게 메뉴판(menu)에서 찾아 메뉴판 가격으로만 합계를 낸다. 수량은 세포가 손님 문장에서 직접 읽는다(메뉴 이름 바로 뒤, 없으면 바로 앞: '두 병', '3인분', '둘에요', '하나 주시고'). 읽지 못한 말이 있으면 계산하지 않는다: 메뉴 이름, 수량, 조사와 주문 말('주세요', '포장', '그리고' 같은 허용 목록)을 쓰고 남은 말이 하나라도 있으면('너이', '투', '두 개 반', '사람 수대로') ask_customer로 되묻는다. '더', '추가', '빼', '취소', '말고', '곱빼기', '서비스', '대신'처럼 수량이나 주문 여부를 바꿀 수 있는 말은 허용 목록에 없으므로 되묻는다. 수량 말이 없는 메뉴는 1개로 치고 qty_assumed에 적는다. 그 밖에 되묻는 경우: 이름이 여러 메뉴에 걸림, 크기가 빠짐, '2인 이상' 메뉴를 1인분, 메뉴판에 없음, 범위('한두 개'), 0이나 100 이상, 주인 없는 수량, '하나씩 두 명'. '씩', '각각'은 앞에 나열한 메뉴에도 붙인다. 메뉴 이름 속 숫자('한상 4인')는 수량이 아니다. 손님이 말한 메뉴가 items에 빠지면 거절한다.",
+    "description_en": "Order total from the customer's dish names, priced only from the store's menu; the cell reads each count from the sentence itself. It computes only when nothing unread is left: after dish names, counts, particles and order words on its ignore list ('주세요', '포장', '그리고'), any other word left ('너이', '투', '두 개 반', '사람 수대로') makes it ask back. A dish with no count is one, listed in qty_assumed. It also asks back for a name that fits several dishes, a missing size, a minimum-people dish for one, a dish not on the menu, a range, 0 or over 99, a count that belongs to no dish, or a count per person. '씩'/'각각' covers the dishes listed before it. Numbers inside a dish name are not counts. A dish the customer named but left out of items is refused.",
+    "answers": []
+   }
+  },
+  "monthly_wage_from_hourly": {
+   "1.0": {
+    "files": {
+     "cell.py": "a9f14c93b48a6f243b9730fdaa1d2efde7d51f82537dd3ea5459aaac97c89ac3",
+     "contract.json": "d08f674fc39d02f92b8e401b1ced7a34e8286c7d5e2d7079fb0616b36967e4f9",
+     "gt_cases.json": "66bd418c5c1865d6b038c52c338f6cab76e88964fbd26aaa3eac66d0a164028e",
+     "lock.json": "7202587a0f2ae27d4557d327e54f09e1129350fc824c1891afa7d0d069c9960e",
+     "baseline.json": "f0aa266d11709bb797d50a7e957bcaf9b7565409642a53a1bb17dcb3066a95cc"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:08+00:00",
+    "description": "시급을 월 209시간(주휴 포함) 기준 월급(원)으로 환산.",
+    "description_en": "Monthly wage (won) from an hourly wage at 209 hours a month (Korean standard, paid weekly rest included).",
+    "answers": []
+   }
+  },
+  "order_total": {
+   "1.0": {
+    "files": {
+     "cell.py": "5686429556b48a7dd7f589b74b54d79fd12440f36e932590b6d56caa5779991c",
+     "contract.json": "7b387c02f57c1098a66da3948939bb7be5f7b1485cb3ac9eb9f1b8e89dce75c7",
+     "gt_cases.json": "2e2e37f0a902b8245123d7dde4ec5fb18f2316d36f0f10f282f624eef8eba1a1",
+     "lock.json": "92b284d22c035b62335bb57d792467f53994e0743dd804351bf496652753defb"
+    },
+    "tier": "sealed",
+    "gt": 40,
+    "locked_at": "2026-11-20T04:11:50+00:00",
+    "description": "주문 항목(가격·수량)의 합계, 할인(퍼센트·원), 최종 금액, 총 수량. 원 단위 정수. 할인 순서: 퍼센트를 먼저 빼고(원 미만 버림) 그다음 원 할인을 뺀다. 할인이 합계를 넘으면 합계까지만 빼고 discount_capped를 true로 알린다. 가격과 수량은 숫자나 '4,500원', '2잔'처럼 숫자 하나에 단위 하나인 글자도 받는다. 모르는 입력 이름이나 품목 안의 할인은 무시하지 않고 거절한다(할인은 items 밖에 discount_pct, discount_won으로).",
+    "description_en": "Order subtotal from items (price x qty), discount, final total and item count. Whole won. Discount order: percent off the subtotal first (won below 1 dropped), then the fixed won discount. A discount larger than the subtotal is cut to the subtotal and discount_capped is true. Price and qty may be numbers or text like '4,500원', '2잔' (one number, one unit). Unknown input names, and a discount put inside an item, are refused, never ignored (discounts go outside items).",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "b7e625dd650e464753be58e14095f406583c0a748c8e1855753e1e3bb44686bc",
+     "contract.json": "627bb2641cfb6b8c90b4d11d782ad41f32e3d907671e6011b29d07f3c78620fe",
+     "gt_cases.json": "69cb90446fe147f3cc66f660e8e99e5f3f6fa9aee4939c800653cf5e413a58ba",
+     "lock.json": "d25d9d65f1544ed46a31cf1ca499b01e0adc877e48b6c64b5f27b44eebfc339f"
+    },
+    "tier": "sealed",
+    "gt": 28,
+    "locked_at": "2026-11-20T08:25:21+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 가격·수량 말('만이천구백원', '두 잔', '4,500원')로 주문 합계, 할인, 결제 금액을 낸다. 모델은 숫자로 바꾸지 말고 손님 말을 그대로 넘긴다. 세포가 한글 금액을 직접 읽고, 넘긴 말이 손님 문장에 없으면 거절한다(지어낸 숫자 막기). 할인은 items 밖 discount_pct('10%'), discount_won('3천원'). 퍼센트를 먼저 빼고 원 할인을 뺀다. 읽은 값을 items_read로 돌려준다.",
+    "description_en": "Order total from the customer's sentence and the price/quantity words copied from it unchanged ('만이천구백원', '두 잔'). The cell reads Korean amounts itself and refuses words that are not in the sentence, so a model cannot pass a number it made up. Discounts go outside items. Returns what it read in items_read.",
+    "answers": []
+   },
+   "3.0": {
+    "files": {
+     "cell.py": "ea2ffd0bc3af4ba094c6dea98ce225269c78c1c33d69a69cb6dc581d911d1792",
+     "contract.json": "535ce7683d4de37185945bd3659484a525a96892c9a8b976284835baeea0ca4e",
+     "gt_cases.json": "ecdf2bc496eaf2662ae8ca9d3b3a5b2f8d7989efe2743d92de5d3343d227686d",
+     "lock.json": "5e7424f4afb17fe0e2663b842d6824c10fde5a4a408cdd3d21e2edc3a15d8300"
+    },
+    "tier": "sealed",
+    "gt": 34,
+    "locked_at": "2026-11-20T08:25:48+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 가격·수량 말('만이천구백원', '두 잔', '4,500원')로 주문 합계, 할인, 결제 금액을 낸다. 모델은 숫자로 바꾸지 말고 손님 말을 그대로 넘긴다. 세포가 한글 금액을 직접 읽고, 넘긴 말이 손님 문장에 없으면 거절한다(지어낸 숫자 막기). 할인은 items 밖 discount_pct('10%'), discount_won('3천원'). 퍼센트를 먼저 빼고 원 할인을 뺀다. 읽은 값을 items_read로 돌려준다. 금액·수량 말은 손님 문장의 숫자 말 경계에서 시작하고 끝나야 한다('삼천오백원' 안의 '오백원'은 거절). 손님이 한 번 말한 가격을 두 품목에 쓰면 거절('1인분 만육천원인데 4인분'은 가격 한 번, 수량 4인분).",
+    "description_en": "Order total from the customer's sentence and the price/quantity words copied from it unchanged ('만이천구백원', '두 잔'). The cell reads Korean amounts itself and refuses words that are not in the sentence, so a model cannot pass a number it made up. Discounts go outside items. Returns what it read in items_read. A word must start and end on a number boundary in the sentence ('오백원' inside '삼천오백원' is refused), and one price the customer said cannot be used for two items.",
+    "answers": []
+   },
+   "4.0": {
+    "files": {
+     "cell.py": "19cb83c4b2825b4c874734d7635fcf335c7215f3279c0eb15584c68643708a2e",
+     "contract.json": "a8064f665d04bbbf58101228333947a860e01c03a41252712344227f20707665",
+     "gt_cases.json": "a8e6d9ae80a36eeffc823ee1f0228109e895a04b353eb316c91a673a4b383dae",
+     "lock.json": "73d7bebfa09258a70cc0dfc72a02937fb7dcbd493bd2736b627b9ce6f827e0d6"
+    },
+    "tier": "sealed",
+    "gt": 35,
+    "locked_at": "2026-11-20T08:25:49+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 가격·수량 말('만이천구백원', '두 잔', '4,500원')로 주문 합계, 할인, 결제 금액을 낸다. 모델은 숫자로 바꾸지 말고 손님 말을 그대로 넘긴다. 세포가 한글 금액을 직접 읽고, 넘긴 말이 손님 문장에 없으면 거절한다(지어낸 숫자 막기). 할인은 items 밖 discount_pct('10%'), discount_won('3천원'). 퍼센트를 먼저 빼고 원 할인을 뺀다. 읽은 값을 items_read로 돌려준다. 금액·수량 말은 손님 문장의 숫자 말 경계에서 시작하고 끝나야 한다('삼천오백원' 안의 '오백원'은 거절). 손님이 한 번 말한 가격을 두 품목에 쓰면 거절('1인분 만육천원인데 4인분'은 가격 한 번, 수량 4인분). 거절 이유에 몇 번째 품목인지 적는다.",
+    "description_en": "Order total from the customer's sentence and the price/quantity words copied from it unchanged ('만이천구백원', '두 잔'). The cell reads Korean amounts itself and refuses words that are not in the sentence, so a model cannot pass a number it made up. Discounts go outside items. Returns what it read in items_read. A word must start and end on a number boundary in the sentence ('오백원' inside '삼천오백원' is refused), and one price the customer said cannot be used for two items.",
+    "answers": []
+   },
+   "5.0": {
+    "files": {
+     "cell.py": "a34e45ffc6de4db54cc7e01dd0322feaa332e84f3fee552bebc65bf6291da960",
+     "contract.json": "c52c2555d17f6f35439e2c9537976e67add86c344b747ec56ffafdfba30844ba",
+     "gt_cases.json": "a069b9381f8b20130efb66021ecb89db389a994de73d39ec1a7e215b33b6a363",
+     "lock.json": "ae380c1c527156a5394e55b3d4a75e2a020720a6eb6a37c03639f4bbe7a18adc"
+    },
+    "tier": "sealed",
+    "gt": 51,
+    "locked_at": "2026-11-20T09:05:00+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 가격·수량 말('만삼천구백원', '두 잔', '4,500원')로 주문 합계, 할인, 결제 금액을 낸다. 모델은 숫자로 바꾸지 말고 손님 말을 그대로 넘긴다. 세포가 한글 금액을 직접 읽고, 넘긴 말이 손님 문장에 없으면 거절한다(지어낸 숫자 막기). 할인은 items 밖 discount_pct('10%'), discount_won('3천원'). 퍼센트를 먼저 빼고 원 할인을 뺀다. 읽은 값을 items_read로 돌려준다. 금액·수량 말은 손님 문장의 숫자 말 경계에서 시작하고 끝나야 한다('삼천오백원' 안의 '오백원'은 거절). 손님이 한 번 말한 가격을 두 품목에 쓰면 거절('1인분 만육천원인데 4인분'은 가격 한 번, 수량 4인분). 거절 이유에 몇 번째 품목인지 적는다. 수량을 넘기지 않은 품목은 세포가 가격 바로 뒤(또는 앞)의 수량 말을 읽는다. 손님이 말한 수량을 어느 품목도 쓰지 않거나, 다른 품목 가격 뒤의 수량을 가져오거나, '2개에 만원'처럼 여러 개 값이거나, 손님이 말한 할인을 넘기지 않으면 거절한다.",
+    "description_en": "Order total from the customer's sentence and the price/quantity words copied from it unchanged ('만삼천구백원', '두 잔'). The cell reads Korean amounts itself and refuses words that are not in the sentence, so a model cannot pass a number it made up. Discounts go outside items. Returns what it read in items_read. A word must start and end on a number boundary in the sentence ('오백원' inside '삼천오백원' is refused), and one price the customer said cannot be used for two items. Items without qty take the count said right after (or before) their price. Refused: a count the customer said that no item uses, a count taken from another item's price, a price for several ('2개에 만원'), a discount the customer said but not passed.",
+    "answers": []
+   },
+   "6.0": {
+    "files": {
+     "cell.py": "332a7bc8c531f4d804a0f1f350344a15ab8236ab115dfc5ca3e16d8de3e4985f",
+     "contract.json": "97fe194a47f6f40cddb9b37163a2ff4c33f8f8dc707e01c5e7f2a7bb4276b2d0",
+     "gt_cases.json": "557d3b92535f1036222b1c6c18cc081b124036b24207e7807ff2d8f425bbe113",
+     "lock.json": "9539a51757d1f875b8be795490fc7cd960cce418fb38ac612b44a8d1f14ac5b4"
+    },
+    "tier": "sealed",
+    "gt": 65,
+    "locked_at": "2026-11-20T08:47:46+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 가격·수량 말('만삼천구백원', '두 잔', '4,500원')로 주문 합계, 할인, 결제 금액을 낸다. 모델은 숫자로 바꾸지 말고 손님 말을 그대로 넘긴다. 세포가 한글 금액을 직접 읽고, 넘긴 말이 손님 문장에 없으면 거절한다(지어낸 숫자 막기). 할인은 items 밖 discount_pct('10%'), discount_won('3천원'). 퍼센트를 먼저 빼고 원 할인을 뺀다. 읽은 값을 items_read로 돌려준다. 금액·수량 말은 손님 문장의 숫자 말 경계에서 시작하고 끝나야 한다('삼천오백원' 안의 '오백원'은 거절). 손님이 한 번 말한 가격을 두 품목에 쓰면 거절('1인분 만육천원인데 4인분'은 가격 한 번, 수량 4인분). 거절 이유에 몇 번째 품목인지 적는다. 수량을 넘기지 않은 품목은 세포가 가격 바로 뒤(또는 앞)의 수량 말을 읽는다. 손님이 말한 수량을 어느 품목도 쓰지 않거나, 다른 품목 가격 뒤의 수량을 가져오거나, '2개에 만원'처럼 여러 개 값이거나, 손님이 말한 할인을 넘기지 않으면 거절한다. '두 개씩'은 앞의 수량 없는 가격에도 붙인다. 사람 수와 곱해야 하는 말, 금액 없는 할인 말('할인 쿠폰 써요', '서비스로')은 거절한다. '반값'은 discount_pct로 받는다.",
+    "description_en": "Order total from the customer's sentence and the price/quantity words copied from it unchanged ('만삼천구백원', '두 잔'). The cell reads Korean amounts itself and refuses words that are not in the sentence, so a model cannot pass a number it made up. Discounts go outside items. Returns what it read in items_read. A word must start and end on a number boundary in the sentence ('오백원' inside '삼천오백원' is refused), and one price the customer said cannot be used for two items. Items without qty take the count said right after (or before) their price. Refused: a count the customer said that no item uses, a count taken from another item's price, a price for several ('2개에 만원'), a discount the customer said but not passed. '두 개씩' covers the count-less prices before it. Per-person counts and a discount with no amount ('할인 쿠폰 써요') are refused. '반값' is accepted as discount_pct.",
+    "answers": []
+   },
+   "7.0": {
+    "files": {
+     "cell.py": "dd4101cbecb9cc382dd1cef48b29b1b32f51f57c9c2426f6d323005b3338adc2",
+     "contract.json": "df245956e923071ca5954577b976369d58f25fce9b7d75ecc8d35a3d8e30635e",
+     "gt_cases.json": "a66901068e9702ae3eb5bf2b372c4cbaa2c354c744692cfc93352d81336618db",
+     "lock.json": "a5ba7da3dc4b1e5afe5e218bd3b96fe587f4949fbcce0bfb44a43de41401dfd2"
+    },
+    "tier": "sealed",
+    "gt": 89,
+    "locked_at": "2026-11-20T09:08:01+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 가격·수량 말('만삼천구백원', '두 잔')로 주문 합계, 할인, 결제 금액을 낸다. 모델은 숫자로 바꾸지 말고 손님 말을 그대로 넘긴다. 넘긴 말이 문장에 없거나 더 긴 숫자의 일부('삼천오백원' 속 '오백원')면 거절한다. 수량을 넘기지 않은 품목은 세포가 가격 바로 뒤(또는 앞)의 수량 말('두 개', '둘에', '셋 주세요')을 읽고, 없으면 1개로 친다. 문장 전체를 읽어 가격, 수량, 할인, 조사를 쓰고 나서도 수량일 수 있는 말이 남으면 거절한다. 한 번 말한 가격을 두 품목에 쓰기, 다른 품목 가격 뒤의 수량 가져오기, '2개에 만원'처럼 여러 개 값, '하나씩 두 명'처럼 곱해야 하는 말도 거절한다. '두 개씩'은 앞의 수량 없는 가격에도 붙인다. 할인은 items 밖 discount_pct('10%', '반값'), discount_won('3천원'). 손님이 할인을 받는다고 말했는데 넘기지 않았거나 금액을 알 수 없으면('할인 쿠폰 써요') 거절하고, '할인 돼요?', '쿠폰 없어요' 같은 질문이나 부정은 할인으로 보지 않는다. 읽은 값을 items_read로 돌려준다.",
+    "description_en": "Order total from the customer's sentence and the price/count words copied from it unchanged ('만삼천구백원', '두 잔'). Words not in the sentence, or part of a longer number, are refused. Items without qty take the count said right after (or before) their price ('두 개', '둘에', '셋 주세요'), else one. The cell reads the whole sentence: if a number word that could be a count is left over after prices, counts, discounts and particles, it refuses. Also refused: one said price used twice, a count taken from another item's price, a price for several ('2개에 만원'), per-person counts ('하나씩 두 명'). '두 개씩' covers the count-less prices before it. Discounts go outside items: discount_pct ('10%', '반값'), discount_won ('3천원'). A discount the customer claims but that is not passed or has no amount is refused; a question or a no ('할인 돼요?', '쿠폰 없어요') is not a discount.",
+    "answers": []
+   },
+   "8.0": {
+    "files": {
+     "cell.py": "23e7b923e5e275cc1af7445ef30be7ae986287373d478be7a6b6d8cd5d580aee",
+     "contract.json": "4c2e5b1447bae3759801ae28f434d2810d643151d749b05d93a41148599f410d",
+     "gt_cases.json": "1d3c04512f190b0c29423ffa7035d9654f1424f864b4c82cff1ee118d78fb029",
+     "lock.json": "0d57afad8eb02047abfa336fa535937e83fc081391f41e5a0fa110b0857a7c5e"
+    },
+    "tier": "sealed",
+    "gt": 135,
+    "locked_at": "2026-11-20T09:25:59+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 음식 이름·가격·수량 말로 주문 합계, 할인, 결제 금액을 낸다. items마다 {name: 손님이 말한 음식 이름, price: '만삼천구백원', qty: '두 잔'}을 그대로 넘긴다(숫자로 바꾸지 않는다). 넘긴 말이 문장에 없거나 더 긴 숫자의 일부면 거절한다. 수량을 넘기지 않은 품목은 세포가 가격 바로 뒤(또는 앞)의 수량 말('두 개', '둘에', '셋 주세요')을 읽고, 없으면 1개로 치고 qty_assumed에 품목 번호를 적는다. 읽지 못한 말이 있으면 계산하지 않는다: 음식 이름, 가격, 수량, 할인, 조사와 주문 말(허용 목록)을 쓰고 남은 말이 하나라도 있으면('너이', '투', '두 개 반', '인원수만큼', '원플러스원', 넘기지 않은 음식 이름) 거절한다. 한 번 말한 가격을 두 품목에 쓰기, 다른 품목 가격 뒤의 수량, '2개에 만원', '하나씩 두 명'도 거절한다. '두 개씩'은 앞의 수량 없는 가격에도 붙인다. 할인은 items 밖 discount_pct('10%', '반값'), discount_won('3천원'). 손님이 받는다고 한 할인을 넘기지 않았거나 금액이 없으면 거절하고, '할인 돼요?', '쿠폰 없어요'는 할인으로 보지 않는다.",
+    "description_en": "Order total from the customer's sentence and the dish, price and count words copied from it unchanged: items [{name, price ('만삼천구백원'), qty ('두 잔')}]. Words not in the sentence, or part of a longer number, are refused. Items without qty take the count said right after (or before) their price, else one, listed by item number in qty_assumed. It computes only when nothing unread is left: after dish names, prices, counts, discounts, particles and order words on its ignore list, any other word ('너이', '투', '두 개 반', '인원수만큼', '원플러스원', a dish name not passed) is refused. Also refused: one said price used twice, a count after another item's price, a price for several, per-person counts. '두 개씩' covers the count-less prices before it. Discounts go outside items (discount_pct, discount_won); a claimed discount not passed or without an amount is refused; a question or a no ('할인 돼요?') is not a discount.",
+    "answers": []
+   },
+   "9.0": {
+    "files": {
+     "cell.py": "11c928684e98768a9944549506715e07ea6245e6be4cff3dc87a817660804b16",
+     "contract.json": "37e987f0c4167eb8aefbbc24c303cbcb5a03a98127368d63b3d1059674878b9e",
+     "gt_cases.json": "97b5496ee94c1bdc5d440658f397f00ec047cc6d9e9af77bd18874bc7f436a42",
+     "lock.json": "0d7ecff6b37fb3af69fa86542f5859f1d4a81ba417980f659624e3908709dbaa"
+    },
+    "tier": "sealed",
+    "gt": 151,
+    "locked_at": "2026-11-20T09:39:31+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 음식 이름·가격·수량 말로 주문 합계, 할인, 결제 금액을 낸다. items마다 {name: 손님이 말한 음식 이름, price: '만삼천구백원', qty: '두 잔'}을 그대로 넘긴다(숫자로 바꾸지 않는다). 넘긴 말이 문장에 없거나 더 긴 숫자의 일부면 거절한다. 수량을 넘기지 않은 품목은 세포가 가격 바로 뒤(또는 앞)의 수량 말('두 개', '둘에', '셋 주세요')을 읽고, 없으면 1개로 치고 qty_assumed에 품목 번호를 적는다. 읽지 못한 말이 있으면 계산하지 않는다: 음식 이름, 가격, 수량, 할인, 조사와 주문 말(허용 목록)을 쓰고 남은 말이 하나라도 있으면('너이', '투', '두 개 반', '인원수만큼', '원플러스원', 넘기지 않은 음식 이름) 거절한다. '더', '추가', '빼', '취소', '말고', '곱빼기', '서비스'처럼 수량이나 금액이나 주문 여부를 바꿀 수 있는 말은 허용 목록에 없으므로 거절한다. name 하나에 두 음식을 이어 넣으면(쉼표, '랑', '이랑', '하고', '와', '과', '및') 거절하니 음식마다 품목을 따로 넘긴다. 한 번 말한 가격을 두 품목에 쓰기, 다른 품목 가격 뒤의 수량, '2개에 만원', '하나씩 두 명'도 거절한다. '두 개씩'은 앞의 수량 없는 가격에도 붙인다. 할인은 items 밖 discount_pct('10%', '반값'), discount_won('3천원'). 손님이 받는다고 한 할인을 넘기지 않았거나 금액이 없으면 거절하고, '할인 돼요?', '쿠폰 없어요'는 할인으로 보지 않는다.",
+    "description_en": "Order total from the customer's sentence and the dish, price and count words copied from it unchanged: items [{name, price ('만삼천구백원'), qty ('두 잔')}]. Words not in the sentence, or part of a longer number, are refused. Items without qty take the count said right after (or before) their price, else one, listed by item number in qty_assumed. It computes only when nothing unread is left: after dish names, prices, counts, discounts, particles and order words on its ignore list, any other word ('너이', '투', '두 개 반', '인원수만큼', '원플러스원', a dish name not passed) is refused. Words that can change a count, an amount or whether a dish is ordered ('더', '추가', '빼', '취소', '말고', '곱빼기', '서비스') are not on the list, so they are refused. A name joining two dishes (a comma, '랑', '이랑', '하고', '와', '과', '및') is refused: give each dish its own item. Also refused: one said price used twice, a count after another item's price, a price for several, per-person counts. '두 개씩' covers the count-less prices before it. Discounts go outside items (discount_pct, discount_won); a claimed discount not passed or without an amount is refused; a question or a no ('할인 돼요?') is not a discount.",
+    "answers": []
+   }
+  },
+  "party_set": {
+   "1.0": {
+    "files": {
+     "cell.py": "bc6d4f88ce2f8a10949ed2aac3ecf2c9ad94aa7e7d280e1817906b142dfb36ef",
+     "contract.json": "f7655f23db8e083be188abf354a021f44474e8f246c9875b8d06ee18bf477001",
+     "gt_cases.json": "673d045f4af49ca93176187ecd1a21c24aaaeb3efe6a8691001d7191511be59b",
+     "lock.json": "6196160a917ee86ea08b65fda09b9c23d6c71dffeeafcdbd035faf7889bea860"
+    },
+    "tier": "sealed",
+    "gt": 25,
+    "locked_at": "2026-11-20T05:12:32+00:00",
+    "description": "손님이 말한 인원('둘이서', '4명', '혼자', '세 사람')을 읽어 가게 세트 목록(sets)에서 그 인원에 맞는 세트와 가격을 고른다. 맞는 세트가 없거나 인원을 읽을 수 없으면 ask_customer를 준다.",
+    "description_en": "Reads a party size as the customer said it ('둘이서', '4명', '혼자') and picks the store's sets for that many people with prices. No fitting set, or a size it cannot read, gives ask_customer instead.",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "78349153ab68195fdf36371475b4cc3119225680740522306048b2474eb06ef3",
+     "contract.json": "6f959a967b0c45b24abccd1423fb9545bd3eb9adfcc111549692d0e5ae13691d",
+     "gt_cases.json": "09e782ba7729be539ff97f4c8cf9e0942f360efdabe3d145733c9a544be0bbca",
+     "lock.json": "8610af7fc4a4a364b4da456c8613e11049f867c73b61bb4375c98c2c04f27c3b"
+    },
+    "tier": "sealed",
+    "gt": 29,
+    "locked_at": "2026-11-20T07:19:02+00:00",
+    "description": "손님 문장 전체에서 인원('넷이서', '두 명', '혼자', '세 분')을 세포가 직접 찾아 가게 세트 목록(sets)에서 그 인원에 맞는 세트와 가격을 고른다. 서로 다른 인원이 섞이거나 인원이 없으면 ask_customer를 준다. people은 선택(세포가 못 찾을 때만 쓴다).",
+    "description_en": "Finds the party size in the customer's whole sentence ('넷이서', '두 명', '혼자') and picks the store's sets for that many people with prices. Mixed or missing sizes give ask_customer. people is optional.",
+    "answers": []
+   },
+   "3.0": {
+    "files": {
+     "cell.py": "6289e302dc2a225b9d98833d164aa4733e72b74b37e42c9bcbd39f998bfd531e",
+     "contract.json": "30fdd20c824c3c5e03f459e65e7b10f6df74c91583d688ca2e097b3adfc38437",
+     "gt_cases.json": "1252eb81880f9f599f961175528b58a599c3051cbaaa7148297a4c4d4141288b",
+     "lock.json": "32f5c7145eea386fae53164d4cbaad6dd9f9e85846b12468d48e0ca0efde51cf"
+    },
+    "tier": "sealed",
+    "gt": 41,
+    "locked_at": "2026-11-20T08:33:55+00:00",
+    "description": "손님 문장 전체에서 인원('넷이서', '두 명', '혼자', '세 분')을 세포가 직접 찾아 가게 세트 목록(sets)에서 그 인원에 맞는 세트와 가격을 고른다. 서로 다른 인원이 섞이거나 인원이 없으면 ask_customer를 준다. people은 선택(세포가 못 찾을 때만 쓴다). 손님이 부정한 인원('혼자 온 건 아니고')은 빼고, 인원 후보가 둘 이상 남거나 사람이 더 붙으면('친구 셋이랑 저요', '두 명 더') 되묻는다.",
+    "description_en": "Finds the party size in the customer's whole sentence ('넷이서', '두 명', '혼자') and picks the store's sets for that many people with prices. Mixed or missing sizes give ask_customer. people is optional. A number the customer takes back ('혼자 온 건 아니고') is dropped; two different numbers, or people added on top ('친구 셋이랑 저요'), are asked back.",
+    "answers": []
+   },
+   "4.0": {
+    "files": {
+     "cell.py": "f2fae8657d3337c0c5bca8d841917f062e2fcf695ff0b79617252436851ac5d3",
+     "contract.json": "8c35931caf4871fb3c5648f5a4f48743986d41bb233499cc600937378ba999d0",
+     "gt_cases.json": "1fd9a2ca56d3bbcac4a5f08a6d975d377b2c7a2748c61cc8b230c5ec1336c091",
+     "lock.json": "847b1bd7a4db61816c3bc6738569a9497c88b42817cc266a1117ac19ef0f4de7"
+    },
+    "tier": "sealed",
+    "gt": 52,
+    "locked_at": "2026-11-20T08:35:44+00:00",
+    "description": "손님 문장 전체에서 인원('넷이서', '두 명', '혼자', '세 분')을 세포가 직접 찾아 가게 세트 목록(sets)에서 그 인원에 맞는 세트와 가격을 고른다. 서로 다른 인원이 섞이거나 인원이 없으면 ask_customer를 준다. people은 선택(세포가 못 찾을 때만 쓴다). 손님이 부정한 인원('혼자 온 건 아니고')은 빼고, 인원 후보가 둘 이상 남거나 사람이 더 붙으면('친구 셋이랑 저요', '두 명 더') 되묻는다. '어른 셋 아이 둘'처럼 맨 숫자 말도 인원 후보로 센다.",
+    "description_en": "Finds the party size in the customer's whole sentence ('넷이서', '두 명', '혼자') and picks the store's sets for that many people with prices. Mixed or missing sizes give ask_customer. people is optional. A number the customer takes back ('혼자 온 건 아니고') is dropped; two different numbers, or people added on top ('친구 셋이랑 저요'), are asked back. Bare count words ('어른 셋 아이 둘') count as candidates too.",
+    "answers": []
+   }
+  },
+  "percentage_point_diff": {
+   "1.0": {
+    "files": {
+     "cell.py": "5322a96a6f9fa33244762fc957dac9d87e51ba1a426b7ed6968e580949ceb158",
+     "contract.json": "631e17dfc3cf5beea165e8b64b8b9e91b1a5d90a3d2f6d0a02b6ba936cfee2c2",
+     "gt_cases.json": "31280fa3a6b0fbfa6028f112ccf58854b6bcd855ae3a1f5d2c8ed18fd8f9dc0e",
+     "lock.json": "b7b3f03a4e78d240dfe3c7bdf81d6b1be26d344a8a82674aed137d7f6a6c8a83"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:10+00:00",
+    "description": "두 비율(%)의 차이를 퍼센트포인트(%p)로.",
+    "description_en": "Difference between two rates (%) in percentage points.",
+    "answers": []
+   }
+  },
+  "percentile_rank": {
+   "1.0": {
+    "files": {
+     "cell.py": "3c31d5bb01c692cde384798d6cffef7d8136ea6cfe1d11dd9f9d1d0343109368",
+     "contract.json": "120936fb29b158db8ff7272f441ff9b2ca9c3a0fcd8092c656a173a21667a7e5",
+     "gt_cases.json": "efd39649774973ac659d5d077390a8460cd3ca53a3f8568b9823994bd7c1b7d5",
+     "lock.json": "c4513c4facd31a786b2de26c657ec6e9d0bdfdb574db8a2a62057ca17d7f55d5"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:08+00:00",
+    "description": "값이 목록에서 몇 퍼센트 위치인지(값보다 작은 것의 비율, %).",
+    "description_en": "Percentile rank of a value in a list (share of values below it, %).",
+    "answers": []
+   }
+  },
+  "price_for_target_margin": {
+   "1.0": {
+    "files": {
+     "cell.py": "02d858af1b792c37ceb7b932764a327f6719dd9aa26b230461b40330a2d909d8",
+     "contract.json": "c39221e20ad2be894759074260ef2d3a888362cd3df1e8525ec036d38dcdaa60",
+     "gt_cases.json": "304d16e6a71c9daf06eff0d7021a829d1140508310d09efb17d282dd4dd74660",
+     "lock.json": "377d43d757c9bcbbc2c2f0f848da246203b17281a7748e24f009ca13d4a6ef73"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-18T06:59:09+00:00",
+    "description": "원가와 목표 마진율(판매가 기준 %)로 맞춰야 할 판매가.",
+    "description_en": "Selling price that gives a target margin (% of selling price) on a cost.",
+    "answers": []
+   }
+  },
+  "store_faq": {
+   "1.0": {
+    "files": {
+     "cell.py": "f0d56f56e016f3986ab7f02f89bda0918831ff0fc37cff45fe60c97afafe1ad3",
+     "contract.json": "291b132893f4c29589aa39f3d8a15c17c11b2cce9e31c5594ebce03d493e286e",
+     "gt_cases.json": "166ce7d7df497eb9cdbd6918a47960a65376f3f2ba1f94701deb55081316813d",
+     "lock.json": "91321902ac10e3fbdff47a91ea7f9759935d2b373a42edb7884eca88e3a3e639"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-20T08:26:12+00:00",
+    "description": "가게가 정해 둔 안내(맵기, 아이 메뉴, 원산지, 주차, 영업시간 등)에서 손님 질문에 맞는 문장을 그대로 꺼낸다. 모델이 지어내지 않게 한다. 가게 자료에 답이 아직 없거나(answer null), 맞는 안내가 없거나, 두 안내가 똑같이 맞으면 ask_staff true로 직원에게 넘긴다.",
+    "description_en": "Finds the store's own prepared answer (spice level, kids' menu, origin, parking...) for a customer's question and returns it word for word. When the store has no answer yet, nothing fits, or two answers fit equally, ask_staff is true.",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "4885082bd3ff0d8699581c845412294be98ab23a4434518395b77597b96fc388",
+     "contract.json": "291b132893f4c29589aa39f3d8a15c17c11b2cce9e31c5594ebce03d493e286e",
+     "gt_cases.json": "166ce7d7df497eb9cdbd6918a47960a65376f3f2ba1f94701deb55081316813d",
+     "lock.json": "936890ef9f5ff71d1f1c72a403c41b7430c2256e97837959baa3477fa0d150b8"
+    },
+    "tier": "sealed",
+    "gt": 24,
+    "locked_at": "2026-11-20T08:33:55+00:00",
+    "description": "가게가 정해 둔 안내(맵기, 아이 메뉴, 원산지, 주차, 영업시간 등)에서 손님 질문에 맞는 문장을 그대로 꺼낸다. 모델이 지어내지 않게 한다. 가게 자료에 답이 아직 없거나(answer null), 맞는 안내가 없거나, 두 안내가 똑같이 맞으면 ask_staff true로 직원에게 넘긴다.",
+    "description_en": "Finds the store's own prepared answer (spice level, kids' menu, origin, parking...) for a customer's question and returns it word for word. When the store has no answer yet, nothing fits, or two answers fit equally, ask_staff is true.",
+    "answers": []
+   }
+  },
+  "store_hours": {
+   "1.0": {
+    "files": {
+     "cell.py": "b23e4f8f9efa57f6964fd4220c23f397f26ff435c565dd07e3d4c3e1b5c25810",
+     "contract.json": "592fab77e45693215aae8a724e9a1dbd719b10aa0be61b7c1b6941a3b4f7e749",
+     "gt_cases.json": "1a1940e901b15dbdda1e82336a62d425fc578e6e24761c7f774fc80708273882",
+     "lock.json": "8f08a712c9ccf5881cb4361365ed542e4a69a5961d0be505e37ee9233a13de0f"
+    },
+    "tier": "sealed",
+    "gt": 21,
+    "locked_at": "2026-11-20T02:22:00+00:00",
+    "description": "지금 시각과 영업시간(여는 시각, 닫는 시각, 24시간제 HH:MM)으로 영업 중인지, 마감까지 남은 분, 다음 오픈까지 남은 분. 자정을 넘기는 영업시간도 처리.",
+    "description_en": "Given the current time and opening hours (HH:MM, 24h), whether the store is open, minutes until closing, minutes until next opening. Handles hours past midnight.",
+    "answers": []
+   },
+   "2.0": {
+    "files": {
+     "cell.py": "4fef8e74ef607fbb665c52a4c64ecb48c57a90e7ca2d9687586047e5a3d453d8",
+     "contract.json": "818c724355152338b998c47c465f32ef49d95aa1cb3fbb768b4391c05bd31f0d",
+     "gt_cases.json": "fc7ce03485e3005157aa7b9e7d4ef6cd5931b8d4dac6359b60f11c5b8f63afb9",
+     "lock.json": "bbf33de4e79ab49e9c5afddb42c481c43bfed4e7eb52e040db80a8570959fd77"
+    },
+    "tier": "sealed",
+    "gt": 58,
+    "locked_at": "2026-11-20T04:11:50+00:00",
+    "description": "지금 시각과 영업시간(여는 시각, 닫는 시각)으로 영업 중인지, 마감까지 남은 분, 다음 오픈까지 남은 분. 시각은 '20:20'(24시간제)이나 '오후 8시 20분', '밤 9시', '새벽 2시', '9시 반'처럼 오전·오후를 붙여 쓴다. 오전·오후가 없는 '9시'처럼 애매한 시각은 짐작하지 않고 거절하며, 손님께 오전인지 오후인지 물어보라고 알려 준다. 여는 시각과 닫는 시각이 같으면 거절한다(24시간 영업은 '00:00'~'24:00'). '7:30'처럼 한 자리 시는 오전인지 오후인지 몰라 거절한다(24시간제는 '07:30', '19:30'처럼 두 자리). 영업이 20시간을 넘으면 long_hours로 알려 준다. 자정을 넘기는 영업시간도 처리. 읽은 시각을 24시간제로 함께 돌려준다.",
+    "description_en": "Open now?, minutes to closing, minutes to next opening, from the current time and opening hours. Times may be 'HH:MM' (24h), '9pm', or Korean with the half of the day ('오후 8시 20분', '밤 2시', '새벽 1시'). A clock hour without am/pm ('9시') is refused with a note to ask the customer, never guessed. Same open and close is refused unless it is '00:00'-'24:00' (open all day). A one-digit hour like '7:30' is refused (24h needs two digits, '07:30'). long_hours is true when the store is open more than 20 hours. Handles hours past midnight and returns the times it read in 24h.",
+    "answers": []
+   },
+   "3.0": {
+    "files": {
+     "cell.py": "63c1136e795d9aec80c2542ad382849fd8320409e36dc3758a27e709c204109e",
+     "contract.json": "0c3b3ccc10cb02c500b9aec4625c9d803a96fea626ffec9ecc4289c53dc0757c",
+     "gt_cases.json": "6ad747baf1ca696ecf73cd0927d71a8d1cf1a6b42d183fa5d7d75919b526c5f8",
+     "lock.json": "78d1fdbf27e149783a7a41d0a08ab7d2380d59c6f297ebd1c6730ea589d2223b"
+    },
+    "tier": "sealed",
+    "gt": 30,
+    "locked_at": "2026-11-20T04:14:53+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 시각 말('밤 7시 반', '열 시', '새벽 2시')로 영업 중인지, 마감·오픈까지 남은 분을 낸다. 오전·오후를 알 수 없는 시각, 여는 시각과 닫는 시각이 같을 때, 20시간 넘는 영업은 계산하지 않고 ask_customer에 손님께 할 질문 문장을 준다(answer_ready false). 넘긴 말이 손님 문장에 없으면 거절. 지금 시각을 기기 시계에서 가져오면 now_from_clock true와 '19:30'.",
+    "description_en": "Open now?, minutes to closing or opening, from the customer's sentence and the time words copied from it unchanged ('밤 7시 반', '새벽 2시'). When only the customer can settle it (am or pm unknown, same open and close, open over 20 hours) it does not compute: answer_ready is false and ask_customer holds the question to ask. Words not in the sentence are refused.",
+    "answers": []
+   },
+   "4.0": {
+    "files": {
+     "cell.py": "dcd07f99ce61c5098802f08aa4a1fb356322e85df77cddc7783e7bf5b73f2a1c",
+     "contract.json": "fe5edcba05b9e61dff8c2a1d252a554e87ddcde6977dd705caa888e6ba434056",
+     "gt_cases.json": "c7bdc5c6644b88bb2d5c2a6faa655c56d4fffd894e6293d9a782e73edd2a7b83",
+     "lock.json": "061908e9ba7811ff6499748b574312f1491fc29a2522fdd08c3f7f25e6e0765d"
+    },
+    "tier": "sealed",
+    "gt": 37,
+    "locked_at": "2026-11-20T05:12:32+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 시각 말('밤 7시 반', '열 시', '새벽 2시')로 영업 중인지, 마감·오픈까지 남은 분을 낸다. 오전·오후를 알 수 없는 시각, 여는 시각과 닫는 시각이 같을 때, 20시간 넘는 영업은 계산하지 않고 ask_customer에 손님께 할 질문 문장을 준다(answer_ready false). 넘긴 말이 손님 문장에 없으면 거절. 지금 시각을 기기 시계에서 가져오면 now_from_clock true와 '19:30'. 모델이 손님이 말하지 않은 오전·오후를 붙이면 손님 말을 기준으로 읽고, 손님 말에 없으면 되묻는다. '여덟 시'를 '8시'로 넘겨도 같은 시각으로 받는다. 여는 시각 자리에 '~까지/마감' 시각을 넣는 등 역할이 바뀌면 거절.",
+    "description_en": "Open now?, minutes to closing or opening, from the customer's sentence and the time words copied from it unchanged ('밤 7시 반', '새벽 2시'). When only the customer can settle it (am or pm unknown, same open and close, open over 20 hours) it does not compute: answer_ready is false and ask_customer holds the question to ask. Words not in the sentence are refused. If the model adds an am/pm word the customer did not say, the customer's words win (and the customer is asked when there is none). Spoken hours may be passed as digits. Open and close passed in each other's place are refused.",
+    "answers": []
+   },
+   "5.0": {
+    "files": {
+     "cell.py": "e847b8008ca3a2784a5d89debca810ce17b3dbf1fc630f49e1da4c47413b386d",
+     "contract.json": "79483c23ccf049eb2201bd11a2661f2a36bdd805eec6953355d5f8c6fe9ca4e0",
+     "gt_cases.json": "97541a9cb9da509f33ce082afb836674032ba26493128445effbfd6bf5cf923e",
+     "lock.json": "10b69af90359a84ec6990841428755900909749a66d3d1b243034a7041df4f03"
+    },
+    "tier": "sealed",
+    "gt": 38,
+    "locked_at": "2026-11-20T07:19:02+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 시각 말('밤 7시 반', '열 시', '새벽 2시')로 영업 중인지, 마감·오픈까지 남은 분을 낸다. 오전·오후를 알 수 없는 시각, 여는 시각과 닫는 시각이 같을 때, 20시간 넘는 영업은 계산하지 않고 ask_customer에 손님께 할 질문 문장을 준다(answer_ready false). 넘긴 말이 손님 문장에 없으면 거절. 지금 시각을 기기 시계에서 가져오면 now_from_clock true와 '19:30'. 모델이 손님이 말하지 않은 오전·오후를 붙이면 손님 말을 기준으로 읽고, 손님 말에 없으면 되묻는다. '여덟 시'를 '8시'로 넘겨도 같은 시각으로 받는다. 여는 시각 자리에 '~까지/마감' 시각을 넣는 등 역할이 바뀌면 거절. '20:00'과 '20시'처럼 13시 이후의 같은 시각은 모양이 달라도 받는다.",
+    "description_en": "Open now?, minutes to closing or opening, from the customer's sentence and the time words copied from it unchanged ('밤 7시 반', '새벽 2시'). When only the customer can settle it (am or pm unknown, same open and close, open over 20 hours) it does not compute: answer_ready is false and ask_customer holds the question to ask. Words not in the sentence are refused. If the model adds an am/pm word the customer did not say, the customer's words win (and the customer is asked when there is none). Spoken hours may be passed as digits. Open and close passed in each other's place are refused.",
+    "answers": []
+   },
+   "6.0": {
+    "files": {
+     "cell.py": "9718593f2a44cc231359a77c9f3c095c056f3d09b91a07bab1895553c0ec3281",
+     "contract.json": "64dda3e0e4dd60a4217c718f007fd3b7999d7feab05a612ddc5d5275992381a9",
+     "gt_cases.json": "97541a9cb9da509f33ce082afb836674032ba26493128445effbfd6bf5cf923e",
+     "lock.json": "1d77e72ad697e1deebf73748e8ecfd7f1cb37c77d35ba7f0278612112f0f632b"
+    },
+    "tier": "sealed",
+    "gt": 38,
+    "locked_at": "2026-11-20T08:33:54+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 시각 말('밤 7시 반', '열 시', '새벽 2시')로 영업 중인지, 마감·오픈까지 남은 분을 낸다. 오전·오후를 알 수 없는 시각, 여는 시각과 닫는 시각이 같을 때, 20시간 넘는 영업은 계산하지 않고 ask_customer에 손님께 할 질문 문장을 준다(answer_ready false). 넘긴 말이 손님 문장에 없으면 거절. 지금 시각을 기기 시계에서 가져오면 now_from_clock true와 '19:30'. 모델이 손님이 말하지 않은 오전·오후를 붙이면 손님 말을 기준으로 읽고, 손님 말에 없으면 되묻는다. '여덟 시'를 '8시'로 넘겨도 같은 시각으로 받는다. 여는 시각 자리에 '~까지/마감' 시각을 넣는 등 역할이 바뀌면 거절. '20:00'과 '20시'처럼 13시 이후의 같은 시각은 모양이 달라도 받는다. 하루 한 번 열고 닫는 시간만 다룬다. 쉬는 시간(브레이크 타임)은 넣을 수 없으니 그런 가게는 쉬는 시간을 따로 안내해야 한다.",
+    "description_en": "Open now?, minutes to closing or opening, from the customer's sentence and the time words copied from it unchanged ('밤 7시 반', '새벽 2시'). When only the customer can settle it (am or pm unknown, same open and close, open over 20 hours) it does not compute: answer_ready is false and ask_customer holds the question to ask. Words not in the sentence are refused. If the model adds an am/pm word the customer did not say, the customer's words win (and the customer is asked when there is none). Spoken hours may be passed as digits. Open and close passed in each other's place are refused. Handles one opening and one closing a day. A break time cannot be passed; a store with one must tell customers about it separately.",
+    "answers": []
+   },
+   "7.0": {
+    "files": {
+     "cell.py": "6be44d63762362df18c30491390b03e029d526479d8ebb3325c9b1a2f66c42f1",
+     "contract.json": "c9daddf79cd5a69822ef58b8d6baa0bca9560812f6ce45f820803802acc3bb2f",
+     "gt_cases.json": "4be555ec79ca991c3b63adc151deb433274c675ce795fecbf73dfa628f16523a",
+     "lock.json": "1834bf0ed1a3504e0950fd27627c6636937501611025491f56bba88bfa2ae192"
+    },
+    "tier": "sealed",
+    "gt": 41,
+    "locked_at": "2026-11-20T08:47:46+00:00",
+    "description": "손님 문장과, 그 문장에서 그대로 옮긴 시각 말('밤 7시 반', '열 시', '새벽 2시')로 영업 중인지, 마감·오픈까지 남은 분을 낸다. 오전·오후를 알 수 없는 시각, 여는 시각과 닫는 시각이 같을 때, 20시간 넘는 영업은 계산하지 않고 ask_customer에 손님께 할 질문 문장을 준다(answer_ready false). 넘긴 말이 손님 문장에 없으면 거절. 지금 시각을 기기 시계에서 가져오면 now_from_clock true와 '19:30'. 모델이 손님이 말하지 않은 오전·오후를 붙이면 손님 말을 기준으로 읽고, 손님 말에 없으면 되묻는다. '여덟 시'를 '8시'로 넘겨도 같은 시각으로 받는다. 여는 시각 자리에 '~까지/마감' 시각을 넣는 등 역할이 바뀌면 거절. '20:00'과 '20시'처럼 13시 이후의 같은 시각은 모양이 달라도 받는다. 하루 한 번 열고 닫는 시간만 다룬다. 쉬는 시간(브레이크 타임)은 넣을 수 없으니 그런 가게는 쉬는 시간을 따로 안내해야 한다. 손님이 쉬는 시간이나 주문 마감을 말하면 계산하지 않고 직원 안내로 넘긴다.",
+    "description_en": "Open now?, minutes to closing or opening, from the customer's sentence and the time words copied from it unchanged ('밤 7시 반', '새벽 2시'). When only the customer can settle it (am or pm unknown, same open and close, open over 20 hours) it does not compute: answer_ready is false and ask_customer holds the question to ask. Words not in the sentence are refused. If the model adds an am/pm word the customer did not say, the customer's words win (and the customer is asked when there is none). Spoken hours may be passed as digits. Open and close passed in each other's place are refused. Handles one opening and one closing a day. A break time cannot be passed; a store with one must tell customers about it separately. If the customer mentions a break or last order, it does not compute and hands over to staff.",
+    "answers": []
+   }
+  },
+  "vat_supply_price": {
+   "1.0": {
+    "files": {
+     "cell.py": "d3c2e17aa32657a06909df63bdb4773a556892f8d371912f492665848f6b08e3",
+     "contract.json": "d393eb68f3e80a2647e913822d94be60fee9191624db65a0f0f3069b3b6c2a84",
+     "gt_cases.json": "19c614cdb189fac02e56dec4b012be647a91208b19ad633fdc74037f95a38547",
+     "lock.json": "75b1291edde55dd6a0efa66e70b050cc0323b399fcbc97a2f7f8fc66ae76d985",
+     "baseline.json": "1760d9b0c8067c8b750d4cc406ec5e13e30ee4c8ed25c1c968c82c5fc57d5590"
+    },
+    "tier": "sealed",
+    "gt": 25,
+    "locked_at": "2026-11-19T03:03:52+00:00",
+    "description": "부가세 포함 금액을 공급가액과 부가세로 나눔(부가세 원 미만 절사, 공급가액 = 합계 − 부가세).",
+    "description_en": "Split a VAT-included amount into supply price and VAT (Korean practice: VAT truncated below 1 won, supply = total - VAT).",
+    "answers": [
+     "D-ff5b6894"
+    ]
+   }
+  }
+ },
+ "revoked": []
+}

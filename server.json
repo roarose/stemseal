@@ -4,12 +4,12 @@
   "title": "stemseal",
   "description": "Verified, sha256-locked calculation cells that small local LLMs call instead of guessing.",
   "repository": {"url": "https://github.com/roarose/stemseal", "source": "github"},
-  "version": "0.2.3",
+  "version": "0.2.4",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "stemseal",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "runtimeHint": "uvx",
       "transport": {"type": "stdio"},
       "packageArguments": [{"type": "positional", "value": "mcp"}],
